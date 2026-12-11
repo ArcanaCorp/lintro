@@ -51,7 +51,7 @@ export default function Hero() {
 
                         <div className={styles.actions}>
                             <Button
-                                href="/register"
+                                href="/login?mode=signup"
                                 size="lg"
                                 rightIcon={<ArrowRight size={18} />}
                             >
