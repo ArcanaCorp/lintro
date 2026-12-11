@@ -1,25 +1,7 @@
 # Lintro
 
-Lintro permite crear una landing o catálogo digital con contacto directo por WhatsApp.
+Lintro es una plataforma para crear y publicar una página digital para una marca: una landing page o un catálogo de productos con contacto directo por WhatsApp.
 
-## Stack
-- Next.js App Router
-- JavaScript (JS/JSX)
-- Supabase Auth, Database y Storage
-- CSS global semántico; CSS Modules solo para composiciones visuales específicas.
+**Software propietario.** El código fuente, diseño, arquitectura y demás componentes de Lintro son propiedad de **ARCANA CORP S.A.C. — RUC 206121239901**. La licencia de este repositorio es cerrada. Queda prohibido copiar, reproducir, modificar, distribuir, sublicenciar o utilizar este software para crear productos derivados sin autorización previa y expresa de ARCANA CORP S.A.C.
 
-## Desarrollo
-```bash
-npm install
-npm run dev
-```
-
-Configura `.env.local` con `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (o una clave pública compatible).
-
-## Arquitectura
-- `app/`: rutas y layouts.
-- `styles/`: tokens, base y utilidades CSS globales.
-- `components/`: UI universal.
-- `features/`: vistas, servicios y hooks agrupados por funcionalidad.
-- `lib/supabase/`: clientes de navegador y servidor.
-- `hooks/` y `utils/`: utilidades transversales.
+Este repositorio es privado y su acceso no concede derechos de uso, explotación ni redistribución.
