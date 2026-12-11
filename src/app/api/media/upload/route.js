@@ -1,17 +1,17 @@
 import { NextResponse } from "next/server";
+import sharp from "sharp";
 import { createClient } from "@/lib/supabase/server";
+
+export const runtime = "nodejs";
 
 const BUCKET = "lintro-media";
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const ALLOWED_FOLDERS = new Set(["avatar", "products"]);
-
-function isWebP(buffer) {
-    return (
-        buffer.length >= 12 &&
-        buffer.toString("ascii", 0, 4) === "RIFF" &&
-        buffer.toString("ascii", 8, 12) === "WEBP"
-    );
-}
+const ALLOWED_INPUT_TYPES = new Set([
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+]);
 
 export async function POST(request) {
     try {
@@ -39,6 +39,13 @@ export async function POST(request) {
             );
         }
 
+        if (!ALLOWED_INPUT_TYPES.has(file.type)) {
+            return NextResponse.json(
+                { error: "Solo se permiten imágenes JPG, PNG o WebP." },
+                { status: 415 }
+            );
+        }
+
         if (file.size === 0 || file.size > MAX_FILE_SIZE) {
             return NextResponse.json(
                 { error: "La imagen debe pesar menos de 10 MB." },
@@ -46,20 +53,24 @@ export async function POST(request) {
             );
         }
 
-        const buffer = Buffer.from(await file.arrayBuffer());
-
-        if (!isWebP(buffer)) {
-            return NextResponse.json(
-                { error: "La imagen debe convertirse a WebP antes de subirla." },
-                { status: 415 }
-            );
-        }
+        const inputBuffer = Buffer.from(await file.arrayBuffer());
+        const outputBuffer = await sharp(inputBuffer, {
+            limitInputPixels: 40000000,
+            failOn: "error",
+        })
+            .rotate()
+            .webp({
+                quality: 92,
+                effort: 5,
+                smartSubsample: true,
+            })
+            .toBuffer();
 
         const filename = `${crypto.randomUUID()}_${Date.now()}.webp`;
         const path = `${user.id}/${folder}/${filename}`;
         const { error: uploadError } = await supabase.storage
             .from(BUCKET)
-            .upload(path, buffer, {
+            .upload(path, outputBuffer, {
                 contentType: "image/webp",
                 cacheControl: "31536000",
                 upsert: false,
@@ -74,12 +85,13 @@ export async function POST(request) {
         return NextResponse.json({
             path,
             publicUrl: data.publicUrl,
+            size: outputBuffer.length,
         });
     } catch (error) {
         console.error("Media upload error:", error);
 
         return NextResponse.json(
-            { error: "No se pudo guardar la imagen." },
+            { error: "No se pudo procesar o guardar la imagen." },
             { status: 500 }
         );
     }
