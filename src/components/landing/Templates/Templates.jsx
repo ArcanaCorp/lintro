@@ -210,7 +210,7 @@ export default function Templates() {
                         <span>Crea tu página y comparte tu enlace con el mundo.</span>
                     </div>
                     <Button
-                        href="/register"
+                        href="/login?mode=signup"
                         size="lg"
                         rightIcon={<ArrowRight size={18} />}
                     >
