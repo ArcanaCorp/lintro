@@ -1,4 +1,3 @@
-import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle, ArrowUp } from "lucide-react";
@@ -7,9 +6,7 @@ import Container from "@/components/ui/Container/Container";
 import styles from "./Footer.module.css";
 import { accountLinks, message, navigation, socialLinks } from "@/helpers/landing.helper";
 
-export default async function Footer() {
-
-    await connection();
+export default function Footer() {
 
     const currentYear = new Date().getFullYear();
 
