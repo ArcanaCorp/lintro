@@ -1,0 +1,353 @@
+/* =========================================
+   BASE
+========================================= */
+
+.button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+
+    border: var(--border-width) solid transparent;
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        color .2s ease,
+        background-color .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease,
+        opacity .2s ease;
+}
+
+.button:focus {
+    outline: none;
+}
+
+.button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 6px var(--color-bg);
+}
+
+.label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon > * {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+/* =========================================
+   SIZES
+========================================= */
+
+.xs {
+    min-height: 28px;
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--font-size-xs);
+}
+
+.sm {
+    min-height: 36px;
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--font-size-sm);
+}
+
+.md {
+    min-height: 44px;
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--font-size-sm);
+}
+
+.lg {
+    min-height: 52px;
+    padding: var(--space-md) var(--space-2xl);
+    font-size: var(--font-size-base);
+}
+
+.xl {
+    min-height: 60px;
+    padding: var(--space-lg) var(--space-3xl);
+    font-size: var(--font-size-lg);
+}
+
+/* =========================================
+   RADIUS
+========================================= */
+
+.pill {
+    border-radius: var(--border-radius-full);
+}
+
+.rounded {
+    border-radius: var(--border-radius-md);
+}
+
+.square {
+    border-radius: var(--border-radius-sm);
+}
+
+/* =========================================
+   VARIANTS
+========================================= */
+
+/* Primary */
+
+.primary {
+    color: var(--color-accent);
+    background: var(--color-primary);
+}
+
+.primary:hover:not(:disabled):not(.disabled) {
+    color: var(--color-white);
+    background: var(--color-accent);
+    box-shadow: var(--shadow-md);
+}
+
+.primary:active:not(:disabled):not(.disabled) {
+    background: var(--color-dark);
+}
+
+/* Secondary */
+
+.secondary {
+    color: var(--color-dark);
+    background: var(--color-white);
+    border-color: var(--color-gray);
+}
+
+.secondary:hover:not(:disabled):not(.disabled) {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background: var(--color-bg);
+}
+
+/* Outline */
+
+.outline {
+    color: var(--color-accent);
+    background: transparent;
+    border-color: var(--color-accent);
+}
+
+.outline:hover:not(:disabled):not(.disabled) {
+    color: var(--color-white);
+    background: var(--color-accent);
+}
+
+/* Ghost */
+
+.ghost {
+    color: var(--color-dark);
+    background: transparent;
+}
+
+.ghost:hover:not(:disabled):not(.disabled) {
+    color: var(--color-accent);
+    background: var(--color-primary);
+}
+
+/* Dark */
+
+.dark {
+    color: var(--color-white);
+    background: var(--color-dark);
+}
+
+.dark:hover:not(:disabled):not(.disabled) {
+    background: var(--color-accent);
+    box-shadow: var(--shadow-md);
+}
+
+/* Accent */
+
+.accent {
+    color: var(--color-white);
+    background: var(--color-accent);
+}
+
+.accent:hover:not(:disabled):not(.disabled) {
+    color: var(--color-accent);
+    background: var(--color-primary);
+}
+
+/* Danger */
+
+.danger {
+    color: var(--color-white);
+    background: var(--color-error);
+}
+
+.danger:hover:not(:disabled):not(.disabled) {
+    opacity: .85;
+    box-shadow: var(--shadow-md);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+.animation-none {
+    transition:
+        color .2s ease,
+        background-color .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.animation-lift:hover:not(:disabled):not(.disabled) {
+    transform: translateY(-2px);
+}
+
+.animation-lift:active:not(:disabled):not(.disabled) {
+    transform: translateY(0) scale(.98);
+}
+
+.animation-scale:hover:not(:disabled):not(.disabled) {
+    transform: scale(1.04);
+}
+
+.animation-scale:active:not(:disabled):not(.disabled) {
+    transform: scale(.97);
+}
+
+/* =========================================
+   ICON ONLY
+========================================= */
+
+.iconOnly {
+    aspect-ratio: 1;
+    padding: 0;
+}
+
+.iconOnly.xs {
+    width: 28px;
+}
+
+.iconOnly.sm {
+    width: 36px;
+}
+
+.iconOnly.md {
+    width: 44px;
+}
+
+.iconOnly.lg {
+    width: 52px;
+}
+
+.iconOnly.xl {
+    width: 60px;
+}
+
+/* =========================================
+   FULL WIDTH
+========================================= */
+
+.fullWidth {
+    width: 100%;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.loading {
+    cursor: wait;
+    pointer-events: none;
+}
+
+.spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--border-radius-full);
+
+    animation: buttonSpin .7s linear infinite;
+}
+
+@keyframes buttonSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   DISABLED
+========================================= */
+
+.disabled,
+.button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.iconOnly .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+    .xl {
+        min-height: 52px;
+        padding-inline: var(--space-2xl);
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .spinner {
+        animation: none;
+        transition: none;
+    }
+
+    .animation-lift:hover:not(:disabled):not(.disabled),
+    .animation-scale:hover:not(:disabled):not(.disabled) {
+        transform: none;
+    }
+}

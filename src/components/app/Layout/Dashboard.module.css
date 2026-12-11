@@ -1,0 +1,18 @@
+.appLayout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--color-bg);
+    color: var(--color-dark);
+}
+
+.mainContent {
+    flex: 1;
+    min-width: 0;
+}
+
+.content {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 52px 0 40px;
+}

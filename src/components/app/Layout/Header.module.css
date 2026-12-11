@@ -1,0 +1,42 @@
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: 0 var(--space-3xl);
+    background: var(--color-white);
+    border-bottom: var(--border-width) solid rgba(0, 53, 30, 0.1);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    color: var(--color-gray);
+    font-size: var(--font-size-sm);
+}
+
+.breadcrumb strong {
+    color: var(--color-dark);
+    font-weight: var(--font-weight-semibold);
+}
+
+.topbarRight {
+    display: flex;
+    align-items: center;
+}
+
+.statusBadge {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+}
+
+.statusBadge span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-warning);
+}

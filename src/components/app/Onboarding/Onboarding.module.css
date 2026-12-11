@@ -1,0 +1,740 @@
+.welcome {
+    margin-bottom: var(--space-3xl);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+}
+
+.welcome h1 {
+    margin: var(--space-md) 0;
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.welcome p {
+    max-width: 550px;
+    margin: 0;
+    color: var(--color-gray);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+}
+
+/* ONBOARDING LAYOUT */
+
+.onboardingLayout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-2xl);
+}
+
+.stepsSidebar {
+    padding: var(--space-xl);
+    border: var(--border-width) solid rgba(0, 53, 30, 0.1);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-white);
+}
+
+.stepsHeading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.stepsHeading strong {
+    font-size: var(--font-size-sm);
+}
+
+.stepsHeading span {
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+}
+
+.progressTrack,
+.limitTrack {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: var(--border-radius-full);
+    background: rgba(0, 53, 30, 0.1);
+}
+
+.progressTrack {
+    margin: var(--space-lg) 0 var(--space-2xl);
+}
+
+.progressTrack span,
+.limitTrack span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary);
+    transition: width 0.25s ease;
+}
+
+.stepsList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.stepItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    opacity: 0.55;
+}
+
+.stepActive,
+.stepCompleted {
+    opacity: 1;
+}
+
+.stepNumber {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: var(--border-width) solid rgba(0, 53, 30, 0.2);
+    border-radius: 50%;
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.stepActive .stepNumber {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-white);
+}
+
+.stepCompleted .stepNumber {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-accent);
+}
+
+.stepItem strong,
+.stepItem span {
+    display: block;
+}
+
+.stepItem strong {
+    font-size: var(--font-size-sm);
+}
+
+.stepItem div span {
+    margin-top: var(--space-xs);
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+}
+
+/* FORM CARD */
+
+.formCard {
+    min-width: 0;
+    padding: var(--space-3xl);
+    border: var(--border-width) solid rgba(0, 53, 30, 0.1);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+}
+
+.formHeading {
+    padding-bottom: var(--space-2xl);
+    border-bottom: var(--border-width) solid rgba(0, 53, 30, 0.1);
+}
+
+.stepCounter {
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+}
+
+.formHeading h2 {
+    margin: var(--space-md) 0 var(--space-sm);
+    font-size: var(--font-size-2xl);
+    letter-spacing: -0.03em;
+}
+
+.formHeading p {
+    margin: 0;
+    color: var(--color-gray);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+.stepContent {
+    min-height: 300px;
+    padding: var(--space-2xl) 0;
+}
+
+.formFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-top: var(--space-xl);
+    border-top: var(--border-width) solid rgba(0, 53, 30, 0.1);
+}
+
+/* TYPE SELECTION */
+
+.typeGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+}
+
+.typeCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    min-height: 190px;
+    padding: var(--space-xl);
+    border: var(--border-width) solid rgba(0, 53, 30, 0.15);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-white);
+    color: var(--color-dark);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.typeCard:hover {
+    border-color: var(--color-accent);
+}
+
+.typeCard.selected {
+    border: 2px solid var(--color-accent);
+    background: rgba(6, 249, 136, 0.06);
+}
+
+.typeIcon,
+.designIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--border-radius-md);
+    background: rgba(6, 249, 136, 0.16);
+    color: var(--color-accent);
+}
+
+.typeCardText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-right: var(--space-xl);
+}
+
+.typeCardText strong {
+    font-size: var(--font-size-base);
+}
+
+.typeCardText span {
+    color: var(--color-gray);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+.radio {
+    position: absolute;
+    top: var(--space-lg);
+    right: var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: var(--border-width) solid var(--color-gray);
+    border-radius: 50%;
+    color: var(--color-accent);
+}
+
+.selected .radio {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+}
+
+/* INPUTS */
+
+.fieldsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+}
+
+.fullField {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    grid-column: 1 / -1;
+}
+
+.fullField label {
+    color: var(--color-dark);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: var(--space-lg);
+    border: var(--border-width) solid var(--color-gray);
+    border-radius: var(--border-radius-md);
+    outline: none;
+    resize: vertical;
+    background: var(--color-white);
+    color: var(--color-dark);
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+.textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(0, 53, 30, 0.08);
+}
+
+.textarea::placeholder {
+    color: var(--color-gray);
+}
+
+.slugField {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.slugPreview {
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+/* PRODUCTS */
+
+.productStep {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+.productLimit {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.productLimit > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.productLimit strong {
+    font-size: var(--font-size-sm);
+}
+
+.productLimit > div:first-child span {
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+}
+
+.productForm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 0.6fr) auto;
+    align-items: end;
+    gap: var(--space-md);
+}
+
+.productList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.productItem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border: var(--border-width) solid rgba(0, 53, 30, 0.12);
+    border-radius: var(--border-radius-md);
+}
+
+.productPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--border-radius-md);
+    background: rgba(6, 249, 136, 0.15);
+    color: var(--color-accent);
+}
+
+.productInfo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+
+.productInfo strong {
+    overflow: hidden;
+    font-size: var(--font-size-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.productInfo span {
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+}
+
+.removeProduct {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--border-radius-md);
+    background: transparent;
+    color: var(--color-gray);
+    cursor: pointer;
+}
+
+.removeProduct:hover {
+    background: rgba(219, 0, 0, 0.08);
+    color: var(--color-error);
+}
+
+.emptyProducts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-3xl);
+    border: var(--border-width) dashed rgba(0, 53, 30, 0.2);
+    border-radius: var(--border-radius-lg);
+    color: var(--color-gray);
+    text-align: center;
+}
+
+.emptyProducts strong {
+    color: var(--color-dark);
+    font-size: var(--font-size-sm);
+}
+
+.emptyProducts span {
+    max-width: 260px;
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+}
+
+.helperText {
+    margin: 0;
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+}
+
+/* DESIGN */
+
+.designStep {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+.designOption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.designOption > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.designOption strong {
+    font-size: var(--font-size-sm);
+}
+
+.designOption span {
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+}
+
+.colorPicker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-left: 58px;
+}
+
+.colorPicker input {
+    width: 44px;
+    height: 38px;
+    padding: 2px;
+    border: var(--border-width) solid rgba(0, 53, 30, 0.2);
+    border-radius: var(--border-radius-md);
+    background: var(--color-white);
+    cursor: pointer;
+}
+
+.colorPicker span {
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.reviewCard {
+    overflow: hidden;
+    border: var(--border-width) solid rgba(0, 53, 30, 0.15);
+    border-radius: var(--border-radius-lg);
+}
+
+.reviewHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: var(--border-width) solid rgba(0, 53, 30, 0.1);
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+}
+
+.reviewDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+}
+
+.reviewContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-2xl);
+    text-align: center;
+}
+
+.reviewAvatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    color: var(--color-accent);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.reviewContent > strong {
+    font-size: var(--font-size-base);
+}
+
+.reviewContent > span {
+    max-width: 350px;
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+}
+
+.reviewButton {
+    min-width: 180px;
+    padding: var(--space-md) var(--space-xl);
+    border-radius: var(--border-radius-md);
+    color: var(--color-accent);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.reviewContent small {
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+}
+
+/* FOOTER */
+
+.bottomNote {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+    color: var(--color-gray);
+    font-size: var(--font-size-xs);
+}
+
+.bottomNote svg {
+    color: var(--color-success);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .onboardingLayout {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .content {
+        padding: 40px var(--space-xl);
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        min-height: 60px;
+        padding: 0 var(--space-lg);
+    }
+
+    .content {
+        padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .welcome {
+        margin-bottom: var(--space-2xl);
+    }
+
+    .onboardingLayout {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .stepsSidebar {
+        padding: var(--space-lg);
+    }
+
+    .stepsList {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: var(--space-xs);
+    }
+
+    .stepItem {
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        gap: var(--space-xs);
+        text-align: center;
+    }
+
+    .stepItem div span {
+        display: none;
+    }
+
+    .stepItem strong {
+        font-size: 10px;
+    }
+
+    .formCard {
+        padding: var(--space-xl);
+    }
+}
+
+@media (max-width: 520px) {
+    .statusBadge {
+        font-size: 0;
+    }
+
+    .statusBadge span {
+        width: 9px;
+        height: 9px;
+    }
+
+    .breadcrumb {
+        font-size: var(--font-size-xs);
+    }
+
+    .typeGrid,
+    .fieldsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .typeCard {
+        min-height: 150px;
+    }
+
+    .fullField {
+        grid-column: auto;
+    }
+
+    .productForm {
+        grid-template-columns: 1fr;
+    }
+
+    .productForm > button {
+        width: 100%;
+    }
+
+    .formHeading h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .formFooter {
+        flex-wrap: wrap;
+    }
+
+    .formFooter > button {
+        flex: 1;
+    }
+
+    .stepsSidebar {
+        padding: var(--space-md);
+    }
+
+    .stepNumber {
+        width: 27px;
+        height: 27px;
+    }
+
+    .stepItem strong {
+        font-size: 9px;
+    }
+
+    .bottomNote {
+        align-items: flex-start;
+        line-height: 1.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progressTrack span,
+    .limitTrack span,
+    .typeCard {
+        transition: none;
+    }
+}

@@ -1,0 +1,33 @@
+.container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--space-2xl);
+}
+
+.default {
+    max-width: 1200px;
+}
+
+.small {
+    max-width: 900px;
+}
+
+.large {
+    max-width: 1440px;
+}
+
+.fluid {
+    max-width: none;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-inline: var(--space-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding-inline: var(--space-md);
+    }
+}
