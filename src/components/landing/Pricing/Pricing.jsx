@@ -52,7 +52,7 @@ export default function Pricing() {
                             </div>
 
                             <Button
-                                href="/register"
+                                href="/login?mode=signup"
                                 block
                                 size="lg"
                                 variant="outline"
