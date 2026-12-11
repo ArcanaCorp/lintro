@@ -43,8 +43,6 @@ export function AuthProvider({ children }) {
         }
 
         let active = true;
-        setProfileLoading(true);
-
         profileService
             .getByUserId(user.id)
             .then((data) => {
