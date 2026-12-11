@@ -1,41 +1,16 @@
-"use client";
-
+import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle, ArrowUp } from "lucide-react";
 
 import Container from "@/components/ui/Container/Container";
 import styles from "./Footer.module.css";
-import { IconBrandFacebook, IconBrandInstagram } from "@tabler/icons-react";
+import { accountLinks, message, navigation, socialLinks } from "@/helpers/landing.helper";
 
-const navigation = [
-    { label: "Características", href: "#caracteristicas" },
-    { label: "Cómo funciona", href: "#como-funciona" },
-    { label: "Plantillas", href: "#plantillas" },
-    { label: "Planes", href: "#planes" }
-];
+export default async function Footer() {
 
-const accountLinks = [
-    { label: "Iniciar sesión", href: "/login" },
-    { label: "Ver mi pagina", href: "/app" }
-];
+    await connection();
 
-const socialLinks = [
-    {
-        label: "Instagram",
-        href: "https://www.instagram.com/arcanacorp12/",
-        icon: IconBrandInstagram
-    },
-    {
-        label: "Facebook",
-        href: "https://www.facebook.com/lintro.link",
-        icon: IconBrandFacebook
-    }
-];
-
-const message = `Hola, vengo de tu página de Lintro. Quiero hacer una consulta.`
-
-export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
@@ -44,29 +19,13 @@ export default function Footer() {
                 <div className={styles.main}>
                     <div className={styles.brandColumn}>
                         <Link href="/" className={styles.logo}>
-                            <Image
-                                src="/logo.svg"
-                                alt="Lintro"
-                                width={120}
-                                height={40}
-                            />
+                            <Image src="/logo.svg" alt="Lintro" width={120} height={40} />
                         </Link>
-
-                        <p className={styles.brandDescription}>
-                            Tu marca en un link. Crea tu página, muestra tus
-                            productos y conecta con tus clientes desde un solo lugar.
-                        </p>
+                        <p className={styles.brandDescription}>Tu marca en un link. Crea tu página, muestra tus productos y conecta con tus clientes desde un solo lugar.</p>
 
                         <div className={styles.socials}>
                             {socialLinks.map(({ label, href, icon: Icon }) => (
-                                <a
-                                    key={label}
-                                    href={href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label={label}
-                                    className={styles.socialLink}
-                                >
+                                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={styles.socialLink}>
                                     <Icon size={18} />
                                 </a>
                             ))}
