@@ -11,44 +11,21 @@ export function AuthProvider({ children }) {
     const [session, setSession] = useState(null);
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [profileLoading, setProfileLoading] = useState(true);
-
-    const refreshUser = useCallback(async () => {
-        const current = await authService.getUser();
-        setUser(current);
-        return current;
-    }, []);
+    const [profileLoading, setProfileLoading] = useState(false);
 
     useEffect(() => {
         let active = true;
 
-        authService
-            .getSession()
-            .then((current) => {
-                if (!active) return;
-
-                setSession(current);
-                setUser(current?.user ?? null);
-                setProfile(null);
-                setProfileLoading(Boolean(current?.user));
-            })
-            .catch((error) => {
-                console.error("Error cargando sesión:", error);
-                if (active) setProfileLoading(false);
-            })
-            .finally(() => {
-                if (active) setLoading(false);
-            });
-
         const {
             data: { subscription },
-        } = authService.onAuthStateChange((_event, current) => {
+        } = authService.onAuthStateChange((_event, nextSession) => {
             if (!active) return;
 
-            setSession(current);
-            setUser(current?.user ?? null);
+            const nextUser = nextSession?.user ?? null;
+            setSession(nextSession);
+            setUser(nextUser);
             setProfile(null);
-            setProfileLoading(Boolean(current?.user));
+            setProfileLoading(Boolean(nextUser));
             setLoading(false);
         });
 
@@ -59,9 +36,14 @@ export function AuthProvider({ children }) {
     }, []);
 
     useEffect(() => {
-        if (!user?.id) return;
+        if (!user?.id) {
+            setProfile(null);
+            setProfileLoading(false);
+            return undefined;
+        }
 
         let active = true;
+        setProfileLoading(true);
 
         profileService
             .getByUserId(user.id)
@@ -80,6 +62,17 @@ export function AuthProvider({ children }) {
             active = false;
         };
     }, [user?.id]);
+
+    const refreshUser = useCallback(async () => {
+        const current = await authService.getUser();
+        setUser(current);
+        if (!current) {
+            setSession(null);
+            setProfile(null);
+            setProfileLoading(false);
+        }
+        return current;
+    }, []);
 
     const logout = useCallback(() => authService.signOut(), []);
 
