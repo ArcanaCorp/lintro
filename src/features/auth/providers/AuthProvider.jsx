@@ -36,11 +36,7 @@ export function AuthProvider({ children }) {
     }, []);
 
     useEffect(() => {
-        if (!user?.id) {
-            setProfile(null);
-            setProfileLoading(false);
-            return undefined;
-        }
+        if (!user?.id) return undefined;
 
         let active = true;
         profileService
