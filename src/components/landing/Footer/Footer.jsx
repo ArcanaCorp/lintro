@@ -1,14 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle, ArrowUp } from "lucide-react";
+import { cacheLife } from "next/cache";
 
 import Container from "@/components/ui/Container/Container";
 import styles from "./Footer.module.css";
 import { accountLinks, message, navigation, socialLinks } from "@/helpers/landing.helper";
 
-export default function Footer() {
+async function getCurrentYear() {
+    "use cache";
+    cacheLife("days");
 
-    const currentYear = new Date().getFullYear();
+    return new Date().getFullYear();
+}
+
+export default async function Footer() {
+    const currentYear = await getCurrentYear();
 
     return (
         <footer className={styles.footer}>
