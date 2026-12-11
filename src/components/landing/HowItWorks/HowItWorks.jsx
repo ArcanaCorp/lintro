@@ -114,7 +114,7 @@ export default function HowItWorks() {
                     </p>
 
                     <Button
-                        href="/register"
+                        href="/login?mode=signup"
                         size="lg"
                         rightIcon={<ArrowRight size={18} />}
                     >
