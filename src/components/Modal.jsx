@@ -1,0 +1,3 @@
+"use client";
+import {useEffect} from "react";
+export default function Modal({open,onClose,title,children}){useEffect(()=>{if(!open)return;const handler=e=>{if(e.key==="Escape")onClose?.();};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[open,onClose]);if(!open)return null;return <div className="modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose?.();}}><section className="modal card" role="dialog" aria-modal="true" aria-label={title}><header className="flex-between"><h2>{title}</h2><button className="btn btn-ghost" type="button" onClick={onClose} aria-label="Cerrar">×</button></header>{children}</section></div>;}
