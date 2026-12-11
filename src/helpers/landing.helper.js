@@ -9,7 +9,7 @@ export const navigation = [
 
 export const accountLinks = [
     { label: "Iniciar sesión", href: "/login" },
-    { label: "Ver mi pagina", href: "/app" }
+    { label: "Ver mi página", href: "/dashboard" }
 ];
 
 export const socialLinks = [
