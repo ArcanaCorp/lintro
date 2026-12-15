@@ -1,0 +1,19 @@
+.rowA {
+    background-color: var(--color-accent);
+}
+
+.rowB {
+    width: 100%;
+}
+
+.content {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    gap: var(--space-md);
+    flex-direction: column;
+}
+
+.logo {
+    height: 50px;
+}

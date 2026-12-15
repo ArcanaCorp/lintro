@@ -1,6 +1,6 @@
 import { Montserrat } from "next/font/google";
-import "@/styles/global.css";
 import { Toaster } from "sonner";
+import "@/styles/global.css";
 
 const montserrat = Montserrat({
     variable: "--font-family",
@@ -11,8 +11,7 @@ const montserrat = Montserrat({
 
 export const metadata = {
     title: "Lintro | Tu marca en un link",
-    description:
-        "Crea tu página web, muestra tus productos y conecta con tus clientes desde un solo enlace.",
+    description: "Crea tu página web, muestra tus productos y conecta con tus clientes desde un solo enlace.",
 };
 
 export default function RootLayout({ children }) {

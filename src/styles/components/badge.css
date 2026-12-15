@@ -1,0 +1,194 @@
+
+/* =========================================================
+   LINTRO.LINK — BADGE
+   ========================================================= */
+
+
+/* BASE */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+
+    width: fit-content;
+    padding: 4px 10px;
+
+    border: 1px solid transparent;
+    border-radius: var(--border-radius-full);
+
+    font-family: inherit;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+
+/* ICON */
+
+.badge svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+
+/* SIZES */
+
+.badge--sm {
+    padding: 2px 8px;
+    font-size: 11px;
+}
+
+.badge--sm svg {
+    width: 12px;
+    height: 12px;
+}
+
+.badge--md {
+    padding: 4px 10px;
+}
+
+.badge--lg {
+    padding: 6px 12px;
+    font-size: var(--font-size-sm);
+}
+
+.badge--lg svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* NEUTRAL */
+
+.badge--neutral {
+    color: var(--color-dark);
+    background-color: #f3f0ef;
+    border-color: #e5e2e1;
+}
+
+
+/* PRIMARY */
+
+.badge--primary {
+    color: var(--color-accent);
+    background-color: var(--color-primary);
+}
+
+.badge--secondary {
+    color: var(--color-accent);
+    background-color: var(--color-primary-soft);
+}
+
+
+/* ACCENT */
+
+.badge--accent {
+    color: var(--color-white);
+    background-color: var(--color-accent);
+}
+
+
+/* SUCCESS */
+
+.badge--success {
+    color: var(--color-accent);
+    background-color: #e6ffed;
+    border-color: #b7f5c7;
+}
+
+
+/* ERROR */
+
+.badge--error {
+    color: var(--color-error);
+    background-color: #fff0f0;
+    border-color: #ffd1d1;
+}
+
+
+/* WARNING */
+
+.badge--warning {
+    color: var(--color-dark);
+    background-color: #fffbdc;
+    border-color: #f0e89a;
+}
+
+
+/* INFO */
+
+.badge--info {
+    color: var(--color-info);
+    background-color: #eef3ff;
+    border-color: #cbd9ff;
+}
+
+
+/* OUTLINE */
+
+.badge--outline {
+    color: var(--color-accent);
+    background-color: transparent;
+    border-color: var(--color-accent);
+}
+
+
+/* DOT INDICATOR */
+
+.badge__dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: var(--border-radius-full);
+    background-color: currentColor;
+}
+
+
+/* NUMERIC BADGE */
+
+.badge--numeric {
+    min-width: 20px;
+    min-height: 20px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/* DOT VARIANT */
+
+.badge--dot {
+    gap: 6px;
+}
+
+
+/* INTERACTION */
+
+.badge--interactive {
+    cursor: pointer;
+    transition:
+        opacity 150ms ease-out,
+        background-color 150ms ease-out;
+}
+
+.badge--interactive:hover {
+    opacity: 0.8;
+}
+
+.badge--interactive:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .badge--interactive {
+        transition: none;
+    }
+}
