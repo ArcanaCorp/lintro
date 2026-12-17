@@ -11,8 +11,8 @@ function matchesSchedule(config, now) {
         const time = part("hour") + ":" + part("minute");
         return (config.windows || []).some((w) =>
             Array.isArray(w.days) && w.days.includes(day) &&
-            /^([01]\\d|2[0-3]):[0-5]\\d$/.test(w.start) &&
-            /^([01]\\d|2[0-3]):[0-5]\\d$/.test(w.end) &&
+            /^([01]\d|2[0-3]):[0-5]\d$/.test(w.start) &&
+            /^([01]\d|2[0-3]):[0-5]\d$/.test(w.end) &&
             w.start < w.end && time >= w.start && time < w.end
         );
     } catch {
