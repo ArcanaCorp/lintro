@@ -129,3 +129,73 @@ export const deleteLink = async (linkId) => {
 
     if (error) throw error;
 };
+
+
+export const getLinkAnalytics = async (days = 7) => {
+    const { data: authData, error: authError } = await supabase.auth.getUser();
+    if (authError || !authData?.user) {
+        throw authError || new Error("Debes iniciar sesión para consultar las analíticas.");
+    }
+
+    const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("plan")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    const isPremium = ["premium", "pro", "paid"].includes(
+        String(profile?.plan ?? "free").toLowerCase()
+    );
+
+    if (!isPremium) {
+        return { isPremium: false, totalClicks: 0, daily: [] };
+    }
+
+    const safeDays = Math.min(Math.max(Number(days) || 7, 1), 90);
+    const start = new Date();
+    start.setUTCHours(0, 0, 0, 0);
+    start.setUTCDate(start.getUTCDate() - (safeDays - 1));
+
+    const { data: ownedLinks, error: linksError } = await supabase
+        .from("links")
+        .select("id")
+        .eq("user_id", authData.user.id);
+
+    if (linksError) throw linksError;
+
+    const linkIds = (ownedLinks ?? []).map((link) => link.id);
+    const daily = Array.from({ length: safeDays }, (_, index) => {
+        const date = new Date(start);
+        date.setUTCDate(start.getUTCDate() + index);
+        return { date: date.toISOString().slice(0, 10), clicks: 0 };
+    });
+
+    if (!linkIds.length) {
+        return { isPremium: true, totalClicks: 0, daily };
+    }
+
+    const { data: events, error: eventsError } = await supabase
+        .from("link_events")
+        .select("created_at, event_type")
+        .in("link_id", linkIds)
+        .eq("event_type", "redirect")
+        .gte("created_at", start.toISOString())
+        .order("created_at", { ascending: true });
+
+    if (eventsError) throw eventsError;
+
+    const byDate = new Map(daily.map((item) => [item.date, item]));
+    for (const event of events ?? []) {
+        const date = new Date(event.created_at).toISOString().slice(0, 10);
+        const bucket = byDate.get(date);
+        if (bucket) bucket.clicks += 1;
+    }
+
+    return {
+        isPremium: true,
+        totalClicks: daily.reduce((total, item) => total + item.clicks, 0),
+        daily,
+    };
+};
