@@ -4,10 +4,10 @@ import Link from "next/link";
 import { ArrowLeft, Check, Crown, FileText, Link2, ShoppingBag, Waypoints } from "lucide-react";
 
 const plans = [
-    { title: "Link Premium", price: "S/ 33.98", period: "por enlace / año", description: "Un enlace publicado con dirección personalizada y analítica.", features: ["Editar número y mensaje", "Estadísticas de clics", "Código QR personalizado", "Una página Multilink incluida"], icon: Link2 },
-    { title: "Smart Links", price: "S/ 18.85", period: "por destino adicional / mes", annual: "S/ 188.55 por año", description: "Dirige a cada visitante al destino más adecuado.", features: ["Reglas por horario, país o fuente", "Distribución entre varios destinos", "Analítica por destino", "QR personalizado"], icon: Waypoints },
-    { title: "Formularios", price: "S/ 37.74", period: "por formulario / mes", annual: "S/ 377.48 por año", description: "Recibe información antes de iniciar una conversación.", features: ["Preguntas personalizables", "Respuestas por WhatsApp", "Bandeja y exportación CSV", "Analítica de formularios"], icon: FileText },
-    { title: "Tiendas", price: "S/ 56.64", period: "por tienda / mes", annual: "S/ 566.05 por año", description: "Muestra productos y recibe pedidos directamente en WhatsApp.", features: ["Catálogo de productos", "Opciones y categorías", "Checkout y envíos", "Gestión de pedidos y clientes"], icon: ShoppingBag },
+    { title: "Link Premium", price: "S/ 31.28", period: "por enlace / año", description: "Un enlace publicado con dirección personalizada y analítica.", features: ["Editar número y mensaje", "Estadísticas de clics", "Código QR personalizado", "Una página Multilink incluida"], icon: Link2 },
+    { title: "Smart Links", price: "S/ 17.38", period: "por destino adicional / mes", annual: "S/ 173.75 por año", description: "Dirige a cada visitante al destino más adecuado.", features: ["Reglas por horario, país o fuente", "Distribución entre varios destinos", "Analítica por destino", "QR personalizado"], icon: Waypoints },
+    { title: "Formularios", price: "S/ 34.75", period: "por formulario / mes", annual: "S/ 347.51 por año", description: "Recibe información antes de iniciar una conversación.", features: ["Preguntas personalizables", "Respuestas por WhatsApp", "Bandeja y exportación CSV", "Analítica de formularios"], icon: FileText },
+    { title: "Tiendas", price: "S/ 52.13", period: "por tienda / mes", annual: "S/ 521.26 por año", description: "Muestra productos y recibe pedidos directamente en WhatsApp.", features: ["Catálogo de productos", "Opciones y categorías", "Checkout y envíos", "Gestión de pedidos y clientes"], icon: ShoppingBag },
 ];
 
 export default function BillingPage() {
@@ -54,8 +54,8 @@ export default function BillingPage() {
 
             <div className="billing-note">
                 <strong>Importante sobre estos precios</strong>
-                <p>Son conversiones referenciales de los precios publicados por Walink, no tarifas activadas ni cobradas por Lintro. Walink publica sus precios en rupias indias (INR): Premium Links ₹899/año, Smart Links ₹499/mes o ₹4,990/año, Forms ₹999/mes o ₹9,990/año y Shops ₹1,499/mes o ₹14,990/año. Conversión referencial con ₹1 = S/ 0.037787, consultada el 17/12/2026. Los importes se redondean a dos decimales; el tipo de cambio puede variar. La compra y activación de planes en Lintro todavía no está habilitada.</p>
-                <a href="https://walink.com/#pricing" target="_blank" rel="noreferrer">Ver precios originales en Walink</a><span className="billing-note__source">Tipo de cambio de referencia: <a href="https://tollbit.forbes.com/advisor/money-transfer/currency-converter/inr-pen/" target="_blank" rel="noreferrer">INR a PEN · Forbes Advisor</a>.</span>
+                <p>Son conversiones referenciales de los precios publicados por Walink, no tarifas activadas ni cobradas por Lintro. Walink publica sus precios en dólares estadounidenses: Premium Links US$ 9/año, Smart Links US$ 5/mes o US$ 50/año por destino adicional, Formularios US$ 10/mes o US$ 100/año por formulario y Shops US$ 15/mes o US$ 150/año por tienda. Conversión referencial con US$ 1 = S/ 3.475061, consultada el 17/12/2026. Importes redondeados a dos decimales; el tipo de cambio puede variar. La compra y activación de planes en Lintro todavía no está habilitada.</p>
+                <a href="https://walink.com/#pricing" target="_blank" rel="noreferrer">Ver precios originales en Walink</a><span className="billing-note__source">Tipo de cambio de referencia: <a href="https://www.xe.com/es-us/currencyconverter/convert/?Amount=1&From=USD&To=PEN" target="_blank" rel="noreferrer">USD a PEN · Xe</a>.</span>
             </div>
         </section>
     );
