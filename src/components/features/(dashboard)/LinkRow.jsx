@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 import Modal from "@/components/ui/Modal";
 import { formatDate } from "@/helpers/formatted";
-import { copyToClipboard } from "@/helpers/link.helper";
+import { buildPublicLink, copyToClipboard } from "@/helpers/link.helper";
 import { deleteLink, updateLink } from "@/features/links/services/link.service";
 
 export default function LinkRow({ link, isPremium = false, onChanged }) {
@@ -19,10 +19,10 @@ export default function LinkRow({ link, isPremium = false, onChanged }) {
     const [phone, setPhone] = useState(link.phone_number || "");
     const [message, setMessage] = useState(link.message || "");
     const qrRef = useRef(null);
-    const url = `https://lintro.link/${link.slug}`;
+    const url = buildPublicLink(link.slug);
 
     const copyLink = async () => {
-        const copied = await copyToClipboard(url);
+        const copied = await copyToClipboard(link.slug);
         if (copied) toast.success("Enlace copiado.");
         else toast.error("No se pudo copiar el enlace.");
     };
