@@ -1,7 +1,7 @@
 'use client';
 import { useAuth } from '@/context/AuthContext';
-import styles from './header.module.css'
 import Link from 'next/link';
+import styles from './header.module.css';
 
 export default function Header ({ toggle }) {
 
@@ -10,14 +10,14 @@ export default function Header ({ toggle }) {
     return (
         <header className="w-full bg-page h" style={{"--h": "60px"}}>
             <div className="w h-full m-auto flex items-center justify-between gap-md" style={{"--w": "90%"}}>
-                <a href="/">
+                <Link href="/">
                     <img src="/logo.svg" className={`${styles.logo}`} alt="Lintro.link" />
-                </a>
+                </Link>
                 <nav>
                     <ul className="flex gap-md">
-                        <li><a href="/" className='btn'>Herramientas</a></li>
-                        <li><a href="/" className='btn'>¿Cómo funciona?</a></li>
-                        <li><a href="/" className='btn'>Acerca de</a></li>
+                        <li><Link href="/" className='btn'>Herramientas</Link></li>
+                        <li><Link href="/" className='btn'>¿Cómo funciona?</Link></li>
+                        <li><Link href="/" className='btn'>Acerca de</Link></li>
                     </ul>
                 </nav>
                 {isAuthenticated ? (
