@@ -1,7 +1,9 @@
 "use client";
 
-import { useAuth } from "@/context/AuthContext";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import styles from "./header.module.css";
 
 export default function Header({ toggle }) {
@@ -10,23 +12,19 @@ export default function Header({ toggle }) {
     return (
         <header className={styles.header}>
             <div className={styles.container}>
-                <Link href="/" aria-label="Lintro, inicio">
-                    <img src="/logo.svg" className={styles.logo} alt="Lintro.link" />
+                <Link href="/" className={styles.brand} aria-label="Lintro, inicio">
+                    <Image src="/logo.svg" width={132} height={40} priority className={styles.logo} alt="Lintro.link" />
                 </Link>
-
                 <nav className={styles.nav} aria-label="Navegación principal">
-                    <ul>
-                        <li><Link href="/#hero" className="btn">Herramientas</Link></li>
-                        <li><Link href="/#steps" className="btn">¿Cómo funciona?</Link></li>
-                        <li><Link href="/#features" className="btn">Acerca de</Link></li>
-                    </ul>
+                    <Link href="/#hero" className={styles.navLink}>Herramientas</Link>
+                    <Link href="/#steps" className={styles.navLink}>¿Cómo funciona?</Link>
+                    <Link href="/#features" className={styles.navLink}>Características</Link>
                 </nav>
-
                 {isAuthenticated ? (
-                    <Link href="/dashboard" className="btn btn--primary">Ir a mi panel</Link>
+                    <Link href="/dashboard" className={styles.cta}>Ir a mi panel <ArrowRight size={16} /></Link>
                 ) : (
-                    <button type="button" className={`btn btn--primary ${styles.cta}`} onClick={toggle}>
-                        Crea mi enlace gratuito
+                    <button type="button" className={styles.cta} onClick={toggle}>
+                        Crea mi enlace gratis <ArrowRight size={16} />
                     </button>
                 )}
             </div>
