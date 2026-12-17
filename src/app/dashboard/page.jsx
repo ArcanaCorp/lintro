@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { supabase } from "@/libs/supabase/client";
 import {
     Activity, ArrowRight, BarChart3, FileText, Link2, Plus,
     QrCode, ShoppingBag, Sparkles, Waypoints, Zap,
@@ -24,7 +25,9 @@ const stats = [
 ];
 
 export default function Page() {
-    const { profile } = useAuth();
+    const { profile, session } = useAuth();
+    const [smart, setSmart] = useState(null);
+    const [smartError, setSmartError] = useState("");
     const { links, loading, getLinks } = useLinks();
     const [analytics, setAnalytics] = useState({ isPremium: false, totalClicks: 0, daily: [] });
     const [analyticsLoading, setAnalyticsLoading] = useState(true);
@@ -60,14 +63,35 @@ export default function Page() {
         return () => { active = false; };
     }, [isPremium]);
 
-    const usedLinks = links.length;
+    useEffect(() => {
+        if (!isPremium || !session?.user?.id) return;
+        let active = true;
+        async function loadSmart() {
+            try {
+                const { data } = await supabase.auth.getSession();
+                const response = await fetch("/api/smart-links", {
+                    cache: "no-store",
+                    headers: { Authorization: "Bearer " + (data.session?.access_token || "") },
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "No se pudieron cargar las métricas.");
+                if (active) setSmart(result.links);
+            } catch (error) {
+                if (active) setSmartError(error.message);
+            }
+        }
+        loadSmart();
+        return () => { active = false; };
+    }, [isPremium, session?.user?.id]);
+
+    const usedLinks = links.filter(link => link.type !== "smart").length;
     const remaining = Math.max(FREE_LINK_LIMIT - usedLinks, 0);
     const progress = Math.min((usedLinks / FREE_LINK_LIMIT) * 100, 100);
 
     const shortcuts = useMemo(() => [
         { title: "Crear enlace", text: "Genera un enlace de WhatsApp", href: "/", icon: Plus, available: true },
         { title: "Ver mis enlaces", text: "Administra tus enlaces creados", href: "/dashboard/links", icon: Link2, available: true },
-        { title: "Crear Smart Link", text: "Distribuye contactos entre destinos", href: "/dashboard/billing", icon: Waypoints, available: false },
+        { title: "Crear Smart Link", text: "Distribuye contactos entre destinos", href: "/dashboard/smart-links", icon: Waypoints, available: true },
         { title: "Crear formulario", text: "Recibe datos antes del chat", href: "/dashboard/billing", icon: FileText, available: false },
         { title: "Crear tienda", text: "Gestiona productos y pedidos", href: "/dashboard/billing", icon: ShoppingBag, available: false },
     ], []);
@@ -91,8 +115,8 @@ export default function Page() {
                 </header>
 
                 <section className="dashboard-stats-grid" aria-label="Resumen de actividad">
-                    {stats.map(({ title, value, icon: Icon }) => (
-                        <CardStatics key={title} title={title} value={value} ico={<Icon size={19} />} />
+                    {stats.map(({ title, value, icon: Icon }, index) => (
+                        <CardStatics key={title} title={title} value={index === 1 && isPremium ? (smart ? smart.reduce((sum, link) => sum + (link.visits ?? 0), 0).toLocaleString("es-PE") : "—") : value} ico={<Icon size={19} />} />
                     ))}
                 </section>
 
@@ -213,6 +237,27 @@ export default function Page() {
                     </section>
                 </div>
 
+                {isPremium && (
+                    <section className="dashboard-home__panel">
+                        <div className="dashboard-home__panel-heading">
+                            <div><h2>Analítica de Smart Links</h2><p>Visitas por enlace y destino</p></div>
+                            <Link href="/dashboard/smart-links" className="dashboard-text-link">Administrar <ArrowRight size={15} /></Link>
+                        </div>
+                        {smartError ? <p role="alert">{smartError}</p> : !smart ? <p>Cargando métricas…</p> :
+                            !smart.length ? <p>Aún no tienes enlaces inteligentes.</p> :
+                            smart.map(link => (
+                                <div className="dashboard-recent-link" key={link.id}>
+                                    <div>
+                                        <strong>{link.name} · {link.visits ?? "—"} visitas</strong>
+                                        {link.destinations.filter(d => d.is_active).map(d => (
+                                            <small key={d.id}>{d.name}: {link.metrics?.find(m => m.id === d.id)?.visits ?? "—"} visitas</small>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                    </section>
+                )}
+
                 <section className="dashboard-home__panel dashboard-top-links">
                     <div className="dashboard-home__panel-heading">
                         <div>
@@ -223,7 +268,7 @@ export default function Page() {
                     </div>
                     {loading ? <p className="dashboard-home__empty">Cargando enlaces…</p> : links.length ? (
                         <div className="dashboard-recent-links">
-                            {links.slice(0, 5).map((link) => (
+                            {links.filter(link => link.type !== "smart").slice(0, 5).map((link) => (
                                 <div className="dashboard-recent-link" key={link.id}>
                                     <span className="dashboard-recent-link__icon"><Link2 size={17} /></span>
                                     <div><strong>{link.name || "Mi negocio"}</strong><small>lintro.link/{link.slug}</small></div>
