@@ -14,9 +14,10 @@ export const authService = {
     },
 
     async signInWithGoogle() {
+        const redirectTo = new URL("/dashboard", window.location.origin).toString();
         const { data, error } = await supabase.auth.signInWithOAuth({
             provider: "google",
-            options: { redirectTo: `${window.location.origin}/dashboard` },
+            options: { redirectTo },
         });
         if (error) throw error;
         return data;

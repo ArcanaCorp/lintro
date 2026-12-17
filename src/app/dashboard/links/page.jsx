@@ -1,122 +1,110 @@
-'use client';
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Plus, Search } from "lucide-react";
 
 import LinkRow from "@/components/features/(dashboard)/LinkRow";
-import { formatDate } from "@/helpers/formatted";
-import { useLinks } from "@/hooks/useLinks";
-import { Copy } from "lucide-react";
-import { useEffect, useRef } from "react";
+import Modal from "@/components/ui/Modal";
+import FormLink from "@/components/features/(landing)/FormLink";
+import { useLinks } from "@/features/links/hooks/useLinks";
 
 export default function LinksPage() {
     const { links = [], loading, getLinks } = useLinks();
+    const [isCreateOpen, setIsCreateOpen] = useState(false);
+    const [search, setSearch] = useState("");
     const hasRequested = useRef(false);
 
     useEffect(() => {
-        if (links.length > 0 || hasRequested.current) return;
-
+        if (hasRequested.current) return;
         hasRequested.current = true;
         getLinks();
-    }, [links.length, getLinks]);
+    }, [getLinks]);
+
+    const filteredLinks = links.filter((link) => {
+        const query = search.trim().toLowerCase();
+        if (!query) return true;
+        return [link.name, link.slug, link.phone_number]
+            .some((value) => String(value ?? "").toLowerCase().includes(query));
+    });
+
+    const handleCreated = () => {
+        getLinks();
+    };
 
     return (
-        <>
-            <h1 className="text-3xl font-medium">Links</h1>
-
-            <p className="text-sm text-muted mb-lg">
-                Tus direcciones de lintro.link, Premium y básica.
-                Cada una abre un chat de WhatsApp contigo.
-            </p>
-
-            <div className="w-full border bg-page rounded-sm">
-                <div className="w-full bg-white flex items-center justify-between gap-md p-md border-bottom">
-                    <div className="w input-field" style={{ "--mxw": "40%" }}>
-                        <input className="input" placeholder="Buscar links, números o urls"/>
-                    </div>
-
-                    <div className="flex gap-md">
-                        <button className="btn btn--ghost btn--sm">
-                            Todo <span className="badge badge--outline badge--sm">{links.length}</span>
-                        </button>
-
-                        <button className="btn btn--ghost btn--sm">
-                            Publicado <span className="badge badge--outline badge--sm">0</span>
-                        </button>
-
-                        <button className="btn btn--ghost btn--sm">
-                            Borrador <span className="badge badge--outline badge--sm">0</span>
-                        </button>
-
-                        <button className="btn btn--accent btn--sm">
-                            Básico <span className="badge badge--outline badge--sm">0</span>
-                        </button>
-                    </div>
+        <section className="dashboard-links">
+            <div className="dashboard-page-heading">
+                <div>
+                    <span className="dashboard-eyebrow">GESTIÓN</span>
+                    <h1 className="dashboard-page-title">Mis enlaces</h1>
+                    <p className="dashboard-page-description">Administra tus enlaces de WhatsApp y mantén tus canales de contacto organizados.</p>
                 </div>
-
-                <div className="w-full">
-                    {loading ? (
-                        <div className="flex flex-column gap-md">
-                            {Array.from({ length: 3 }).map((_, index) => (
-                                <div key={index} className="skeleton-card flex items-center justify-between gap-md p-md border rounded-sm bg-white">
-                                    <div className="flex items-center gap-md">
-                                        <div className="skeleton skeleton-avatar" />
-
-                                        <div className="flex flex-column gap-sm">
-                                            <div className="skeleton skeleton-title" />
-                                            <div className="skeleton skeleton-text" />
-                                        </div>
-                                    </div>
-
-                                    <div className="skeleton skeleton-button" />
-                                </div>
-                            ))}
-                        </div>
-                    ) : links.length === 0 ? (
-                        <div className="w-full h grid-center" style={{ "--h": "350px" }}>
-                            <div className="bg-white rounded-lg p-lg text-center flex flex-column items-center border gap-sm">
-                                <h4 className="text-xl">
-                                    No se encontraron enlaces
-                                </h4>
-
-                                <p
-                                    className="w text-xs text-muted m-auto"
-                                    style={{ "--mxw": "60%" }}
-                                >
-                                    No se encontraron enlaces que coincidan
-                                    con su búsqueda y filtros actuales.
-                                </p>
-
-                                <button className="btn btn--sm btn--secondary">
-                                    Limpiar filtros
-                                </button>
-                            </div>
-                        </div>
-                    ) : (
-                        <>
-                            <div className="w-full grid bg-white h" style={{"--h": "60px", gridTemplateColumns: 'repeat(5, 1fr)'}}>
-                                <div className="w-full h-full grid-center text-center">
-                                    <span className="text-sm uppercase font-medium">Link</span>
-                                </div>
-                                <div className="w-full h-full grid-center text-center">
-                                    <span className="text-sm uppercase font-medium">WhatsApp</span>
-                                </div>
-                                <div className="w-full h-full grid-center text-center">
-                                    <span className="text-sm uppercase font-medium">Tipo</span>
-                                </div>
-                                <div className="w-full h-full grid-center text-center">
-                                    <span className="text-sm uppercase font-medium">Estado</span>
-                                </div>
-                                <div className="w-full h-full grid-center text-center">
-                                    <span className="text-sm uppercase font-medium">Creado</span>
-                                </div>
-                            </div>
-                            <div className="flex flex-column gap-md">
-                                {links.map((link) => (
-                                    <LinkRow key={link.id} link={link}/>
-                                ))}
-                            </div>
-                        </>
-                    )}
-                </div>
+                <button type="button" className="btn btn--primary" onClick={() => setIsCreateOpen(true)}>
+                    <Plus size={18} /> Nuevo enlace
+                </button>
             </div>
-        </>
+
+            <div className="dashboard-list-card">
+                <div className="dashboard-list-toolbar">
+                    <div className="dashboard-search">
+                        <Search size={17} />
+                        <input
+                            type="search"
+                            value={search}
+                            onChange={(event) => setSearch(event.target.value)}
+                            placeholder="Buscar por nombre, enlace o número..."
+                            aria-label="Buscar enlaces"
+                        />
+                    </div>
+                    <span className="dashboard-list-count">{filteredLinks.length} {filteredLinks.length === 1 ? "enlace" : "enlaces"}</span>
+                </div>
+
+                {loading ? (
+                    <div className="dashboard-link-skeletons">
+                        {Array.from({ length: 3 }).map((_, index) => (
+                            <div key={index} className="dashboard-link-skeleton">
+                                <span />
+                                <div><span /><span /></div>
+                                <span />
+                            </div>
+                        ))}
+                    </div>
+                ) : filteredLinks.length === 0 ? (
+                    <div className="dashboard-empty-state">
+                        <span className="dashboard-empty-state__icon"><Plus size={24} /></span>
+                        <h2>{search ? "No encontramos resultados" : "Todavía no tienes enlaces"}</h2>
+                        <p>{search ? "Prueba con otro nombre, enlace o número." : "Crea tu primer enlace de WhatsApp y compártelo con tus clientes."}</p>
+                        {search ? (
+                            <button type="button" className="btn btn--outline" onClick={() => setSearch("")}>Limpiar búsqueda</button>
+                        ) : (
+                            <button type="button" className="btn btn--primary" onClick={() => setIsCreateOpen(true)}><Plus size={17} /> Crear mi primer enlace</button>
+                        )}
+                    </div>
+                ) : (
+                    <>
+                        <div className="dashboard-links-table__head">
+                            <span>Enlace</span>
+                            <span>WhatsApp</span>
+                            <span>Tipo</span>
+                            <span>Estado</span>
+                            <span>Creado</span>
+                        </div>
+                        <div className="dashboard-links-table">
+                            {filteredLinks.map((link) => <LinkRow key={link.id} link={link} />)}
+                        </div>
+                    </>
+                )}
+            </div>
+
+            <Modal
+                isOpen={isCreateOpen}
+                onClose={() => setIsCreateOpen(false)}
+                title="Crear un nuevo enlace"
+                description="Configura el número y el mensaje que recibirán tus clientes."
+                size="lg"
+            >
+                <FormLink compact onCreated={handleCreated} />
+            </Modal>
+        </section>
     );
 }
