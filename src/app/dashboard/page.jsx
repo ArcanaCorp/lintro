@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
     Activity, ArrowRight, BarChart3, FileText, Link2, Plus,
@@ -11,6 +11,7 @@ import AuthGuard from "@/components/auth/AuthGuard";
 import CardStatics from "@/components/features/(dashboard)/CardStatics";
 import { useAuth } from "@/context/AuthContext";
 import { useLinks } from "@/features/links/hooks/useLinks";
+import { getLinkAnalytics } from "@/features/links/services/link.service";
 
 const FREE_LINK_LIMIT = 5;
 
@@ -25,6 +26,9 @@ const stats = [
 export default function Page() {
     const { profile } = useAuth();
     const { links, loading, getLinks } = useLinks();
+    const [analytics, setAnalytics] = useState({ isPremium: false, totalClicks: 0, daily: [] });
+    const [analyticsLoading, setAnalyticsLoading] = useState(true);
+    const [analyticsError, setAnalyticsError] = useState("");
 
     useEffect(() => {
         getLinks();
@@ -33,6 +37,29 @@ export default function Page() {
     const isPremium = ["premium", "pro", "paid"].includes(
         String(profile?.plan ?? "free").toLowerCase()
     );
+    useEffect(() => {
+        let active = true;
+        const loadAnalytics = async () => {
+            if (!isPremium) {
+                setAnalytics({ isPremium: false, totalClicks: 0, daily: [] });
+                setAnalyticsLoading(false);
+                return;
+            }
+            setAnalyticsLoading(true);
+            setAnalyticsError("");
+            try {
+                const result = await getLinkAnalytics(7);
+                if (active) setAnalytics(result);
+            } catch (error) {
+                if (active) setAnalyticsError(error.message || "No se pudieron cargar las analíticas.");
+            } finally {
+                if (active) setAnalyticsLoading(false);
+            }
+        };
+        loadAnalytics();
+        return () => { active = false; };
+    }, [isPremium]);
+
     const usedLinks = links.length;
     const remaining = Math.max(FREE_LINK_LIMIT - usedLinks, 0);
     const progress = Math.min((usedLinks / FREE_LINK_LIMIT) * 100, 100);
@@ -86,11 +113,44 @@ export default function Page() {
                     <section className="dashboard-home__panel dashboard-usage">
                         <div className="dashboard-home__panel-heading">
                             <div>
-                                <h2>Clics a lo largo del tiempo</h2>
-                                <p>Tu actividad y capacidad de creación</p>
+                                <h2>{isPremium ? "Clics a lo largo del tiempo" : "Uso de enlaces"}</h2>
+                                <p>{isPremium ? "Redirecciones registradas en los últimos 7 días" : "Tu actividad y capacidad de creación"}</p>
                             </div>
                             <Activity size={19} />
                         </div>
+                        {isPremium && (
+                            <div className="dashboard-analytics">
+                                <div className="dashboard-analytics__total">
+                                    <strong>{analyticsLoading ? "—" : analytics.totalClicks.toLocaleString("es-PE")}</strong>
+                                    <span>clics en los últimos 7 días</span>
+                                </div>
+                                {analyticsError ? (
+                                    <p className="dashboard-analytics__message" role="alert">{analyticsError}</p>
+                                ) : analyticsLoading ? (
+                                    <p className="dashboard-analytics__message">Cargando analíticas…</p>
+                                ) : (
+                                    <div className="dashboard-analytics__chart" role="img" aria-label="Gráfico de clics diarios durante los últimos siete días">
+                                        <div className="dashboard-analytics__bars">
+                                            {analytics.daily.map((item) => {
+                                                const max = Math.max(...analytics.daily.map((day) => day.clicks), 1);
+                                                const height = item.clicks ? Math.max((item.clicks / max) * 100, 8) : 3;
+                                                const label = new Intl.DateTimeFormat("es-PE", { weekday: "short", timeZone: "UTC" }).format(new Date(item.date + "T12:00:00Z"));
+                                                return (
+                                                    <div className="dashboard-analytics__day" key={item.date}>
+                                                        <span className="dashboard-analytics__value">{item.clicks || ""}</span>
+                                                        <div className="dashboard-analytics__bar-track">
+                                                            <span className="dashboard-analytics__bar" style={{ height: height + "%" }} />
+                                                        </div>
+                                                        <small>{label}</small>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                        <p className="dashboard-analytics__caption">Se cuentan las redirecciones hacia WhatsApp de tus enlaces.</p>
+                                    </div>
+                                )}
+                            </div>
+                        )}
                         <div className="dashboard-usage__number">
                             <strong>{loading ? "—" : usedLinks}</strong>
                             <span>de {FREE_LINK_LIMIT} enlaces gratis utilizados</span>
@@ -114,9 +174,11 @@ export default function Page() {
                                 Amplía tu cuenta con Premium <ArrowRight size={14} />
                             </Link>
                         )}
-                        <p className="dashboard-usage__note">
-                            Las métricas de clics estarán disponibles al activar analítica Premium. Por ahora mostramos el uso de tus enlaces.
-                        </p>
+                        {!isPremium && (
+                            <p className="dashboard-usage__note">
+                                Las analíticas detalladas de clics están disponibles exclusivamente en Premium.
+                            </p>
+                        )}
                     </section>
 
                     <section className="dashboard-home__panel dashboard-shortcuts">
