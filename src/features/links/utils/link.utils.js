@@ -5,20 +5,30 @@ export const buildPublicLink = (value) => {
 
     if (!input) return "";
 
-    // Si ya recibimos una URL completa, no volvemos a anteponer el dominio.
+    // Repair previously generated values with the domain duplicated.
+    const repaired = input.replace(
+        /^(?:https?:\/\/)?(?:www\.)?lintro\.link\/(?:https?:\/\/)?(?:www\.)?lintro\.link\//i,
+        PUBLIC_LINK_BASE
+    );
+
+    if (repaired !== input) return repaired;
+
+    // Accept a complete public URL without adding the host a second time.
     if (/^https?:\/\//i.test(input)) {
         try {
             const parsed = new URL(input);
-
-            // Repara enlaces antiguos que quedaron con el dominio duplicado.
-            const duplicatedPrefix = /^(?:https?:\/\/)?(?:www\.)?lintro\.link\/(?:https?:\/\/)?(?:www\.)?lintro\.link\//i;
-            const repaired = input.replace(duplicatedPrefix, PUBLIC_LINK_BASE);
-
-            if (repaired !== input) return repaired;
-            return parsed.toString().replace(/\/$/, parsed.pathname === "/" ? "/" : "");
+            if (parsed.hostname.toLowerCase().replace(/^www\./, "") === "lintro.link") {
+                return PUBLIC_LINK_BASE + parsed.pathname.replace(/^\/+/, "") + parsed.search + parsed.hash;
+            }
+            return parsed.toString();
         } catch {
             return input;
         }
+    }
+
+    // Also accept the host without a protocol.
+    if (/^(?:www\.)?lintro\.link(?:\/|$)/i.test(input)) {
+        return PUBLIC_LINK_BASE + input.replace(/^(?:www\.)?lintro\.link\/?/i, "");
     }
 
     return PUBLIC_LINK_BASE + input.replace(/^\/+/, "");
@@ -32,7 +42,6 @@ export const normalizeWhatsAppPhone = (value, countryCode = "51") => {
 
 export const copyToClipboard = async (value) => {
     const publicLink = buildPublicLink(value);
-
     if (!publicLink) return false;
 
     try {
