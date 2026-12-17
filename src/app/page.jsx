@@ -3,6 +3,7 @@ import FormLink from "@/components/features/(landing)/FormLink";
 import ModalLogin from "@/components/features/(landing)/ModalLogin";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import Link from "next/link";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { ArrowRight, Copy, QrCode, UserRoundX, Zap } from "lucide-react";
 import { useState } from "react";
@@ -86,7 +87,7 @@ export default function Page () {
                         <div className="w flex flex-column gap-md items-start" style={{"--mww": "40%"}}>
                             <h2 className="text-4xl">Tus enlaces. Todo en un mismo lugar.</h2>
                             <p className="text-md text-muted">Empieza sin una cuenta. Crea una cuando quieras guardar y gestionar tus enlaces.</p>
-                            <a className="btn btn--secondary" href="/">Crea una cuenta gratuita</a>
+                            <Link className="btn btn--secondary" href="/">Crea una cuenta gratuita</Link>
                         </div>
                         <div className="w flex justify-end" style={{"--mnw": "50%"}}>
                             <div className="w card card--subtle" style={{"--w": "80%"}}>
