@@ -10,7 +10,7 @@ import { formatDate } from "@/helpers/formatted";
 import { buildPublicLink, copyToClipboard } from "@/helpers/link.helper";
 import { deleteLink, updateLink } from "@/features/links/services/link.service";
 
-export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdit, onSmartPause }) {
+export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdit, onSmartPause, pending = false }) {
     const [qrOpen, setQrOpen] = useState(false);
     const [editOpen, setEditOpen] = useState(false);
     const [deleteOpen, setDeleteOpen] = useState(false);
@@ -101,9 +101,9 @@ export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdi
                         https://lintro.link/{link.slug} <Copy size={12} />
                     </button>
                 </div>
-                <span className="link-row__cell">+{String(link.phone_number || "").startsWith("51") ? "" : "51 "}{link.phone_number}</span>
+                <span className="link-row__cell">{onSmartEdit ? `${link.destinations?.filter(d => d.is_active).length || 0} destinos` : `+${String(link.phone_number || "").startsWith("51") ? "" : "51 "}${link.phone_number}`}</span>
                 <span className="link-row__cell"><span className="badge badge--neutral">{link.type || "WhatsApp"}</span></span>
-                <span className="link-row__cell"><span className="badge badge--success">{link.status || "Activo"}</span></span>
+                <span className="link-row__cell"><span className={`badge ${link.status === "paused" ? "badge--neutral" : "badge--success"}`}>{pending ? "Actualizando…" : link.status === "paused" ? "Pausado" : "Activo"}</span></span>
                 <span className="link-row__cell">{formatDate(link.created_at)}</span>
                 <div className="link-row__actions">
                     <button type="button" className="btn btn--icon" onClick={() => setQrOpen(true)} aria-label="Ver código QR">
@@ -114,11 +114,11 @@ export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdi
                         <div className="link-row__menu-popover">
                             <button type="button" onClick={() => setQrOpen(true)}><QrCode size={14} /> Ver código QR</button>
                             {isPremium ? (
-                                <button type="button" onClick={() => onSmartEdit ? onSmartEdit(link) : setEditOpen(true)}><Pencil size={14} /> Editar enlace</button>
+                                <button type="button" onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); if (onSmartEdit) onSmartEdit(link); else setEditOpen(true); }}><Pencil size={14} /> Editar enlace</button>
                             ) : (
                                 <button type="button" className="link-row__premium-lock" style={{cursor: "not-allowed"}} disabled><LockKeyhole size={12} /> Editar · Premium</button>
                             )}
-                            <button type="button" className="is-danger" onClick={() => onSmartPause ? onSmartPause(link.id) : setDeleteOpen(true)}><Trash2 size={14} /> {onSmartPause ? "Pausar enlace" : "Eliminar"}</button>
+                            <button type="button" className="is-danger" disabled={pending || (onSmartPause && link.status === "paused")} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); if (onSmartPause) onSmartPause(link.id); else setDeleteOpen(true); }}><Trash2 size={14} /> {onSmartPause ? "Pausar enlace" : "Eliminar"}</button>
                         </div>
                     </details>
                 </div>

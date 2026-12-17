@@ -77,6 +77,8 @@ async function save(request, editing) {
         let id = body.id;
         if (editing) {
             if (!id || !await owned(db, userId, id)) return reply({ error: "Enlace no encontrado." }, 404);
+            const existing = check(await db.from("links").select("id").eq("slug", valid.slug).neq("id", id).maybeSingle());
+            if (existing) return reply({ error: "Este slug ya está en uso." }, 409);
         } else {
             const link = check(await db.from("links").insert({ user_id: userId, name: valid.name,
                 slug: valid.slug, type: "smart", status: "paused",
