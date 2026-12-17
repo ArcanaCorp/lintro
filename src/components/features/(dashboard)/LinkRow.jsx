@@ -106,7 +106,7 @@ export default function LinkRow({ link, isPremium = false, onChanged }) {
                 <span className="link-row__cell"><span className="badge badge--success">{link.status || "Activo"}</span></span>
                 <span className="link-row__cell">{formatDate(link.created_at)}</span>
                 <div className="link-row__actions">
-                    <button type="button" className="btn btn--icon btn--outline" onClick={() => setQrOpen(true)} aria-label="Ver código QR">
+                    <button type="button" className="btn btn--icon" onClick={() => setQrOpen(true)} aria-label="Ver código QR">
                         <QrCode size={16} />
                     </button>
                     <details className="link-row__menu">
@@ -116,7 +116,7 @@ export default function LinkRow({ link, isPremium = false, onChanged }) {
                             {isPremium ? (
                                 <button type="button" onClick={() => setEditOpen(true)}><Pencil size={14} /> Editar enlace</button>
                             ) : (
-                                <span className="link-row__premium-lock"><LockKeyhole size={12} /> Editar · Premium</span>
+                                <button type="button" className="link-row__premium-lock" style={{cursor: "not-allowed"}} disabled><LockKeyhole size={12} /> Editar · Premium</button>
                             )}
                             <button type="button" className="is-danger" onClick={() => setDeleteOpen(true)}><Trash2 size={14} /> Eliminar</button>
                         </div>

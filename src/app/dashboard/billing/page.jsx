@@ -31,7 +31,6 @@ export default function BillingPage() {
             <div className="billing-intro">
                 <span><Crown size={16} /> PRECIOS DE REFERENCIA</span>
                 <h2>Elige lo que tu negocio necesita</h2>
-                <p>Importes de Walink convertidos a soles peruanos.</p>
             </div>
 
             <div className="billing-grid">
@@ -46,16 +45,10 @@ export default function BillingPage() {
                             <span className="billing-plan-card__period">{plan.period}</span>
                             {plan.annual && <p className="billing-plan-card__annual">{plan.annual}</p>}
                             <ul>{plan.features.map((feature) => <li key={feature}><Check size={15} /> {feature}</li>)}</ul>
-                            <Link href="https://walink.com/#pricing" target="_blank" rel="noreferrer" className="btn btn--outline btn--full">Consultar referencia</Link>
+                            <Link href={`https://lintro.link/l68n4m0f`} target="_blank" rel="noreferrer" className="btn btn--outline btn--full">Consultar referencia</Link>
                         </article>
                     );
                 })}
-            </div>
-
-            <div className="billing-note">
-                <strong>Importante sobre estos precios</strong>
-                <p>Son conversiones referenciales de los precios publicados por Walink, no tarifas activadas ni cobradas por Lintro. Walink publica sus precios en rupias indias (INR): Premium Links ₹899/año, Smart Links ₹499/mes o ₹4,990/año por destino adicional, Formularios ₹999/mes o ₹9,990/año por formulario y Shops ₹1,499/mes o ₹14,990/año por tienda. Conversión referencial con ₹1 = S/ 0.037787, consultada el 17/12/2026. Importes redondeados a dos decimales; el tipo de cambio puede variar. La compra y activación de planes en Lintro todavía no está habilitada.</p>
-                <a href="https://walink.com/#pricing" target="_blank" rel="noreferrer">Ver precios originales en Walink</a><span className="billing-note__source">Tipo de cambio de referencia: <a href="https://tollbit.forbes.com/advisor/money-transfer/currency-converter/inr-pen/" target="_blank" rel="noreferrer">INR a PEN · Forbes Advisor</a>.</span>
             </div>
         </section>
     );
