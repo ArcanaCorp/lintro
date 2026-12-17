@@ -10,7 +10,7 @@ import { formatDate } from "@/helpers/formatted";
 import { buildPublicLink, copyToClipboard } from "@/helpers/link.helper";
 import { deleteLink, updateLink } from "@/features/links/services/link.service";
 
-export default function LinkRow({ link, isPremium = false, onChanged }) {
+export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdit, onSmartPause }) {
     const [qrOpen, setQrOpen] = useState(false);
     const [editOpen, setEditOpen] = useState(false);
     const [deleteOpen, setDeleteOpen] = useState(false);
@@ -114,11 +114,11 @@ export default function LinkRow({ link, isPremium = false, onChanged }) {
                         <div className="link-row__menu-popover">
                             <button type="button" onClick={() => setQrOpen(true)}><QrCode size={14} /> Ver código QR</button>
                             {isPremium ? (
-                                <button type="button" onClick={() => setEditOpen(true)}><Pencil size={14} /> Editar enlace</button>
+                                <button type="button" onClick={() => onSmartEdit ? onSmartEdit(link) : setEditOpen(true)}><Pencil size={14} /> Editar enlace</button>
                             ) : (
                                 <button type="button" className="link-row__premium-lock" style={{cursor: "not-allowed"}} disabled><LockKeyhole size={12} /> Editar · Premium</button>
                             )}
-                            <button type="button" className="is-danger" onClick={() => setDeleteOpen(true)}><Trash2 size={14} /> Eliminar</button>
+                            <button type="button" className="is-danger" onClick={() => onSmartPause ? onSmartPause(link.id) : setDeleteOpen(true)}><Trash2 size={14} /> {onSmartPause ? "Pausar enlace" : "Eliminar"}</button>
                         </div>
                     </details>
                 </div>

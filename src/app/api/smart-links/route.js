@@ -1,5 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 
 const reply = (data, status = 200) => NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -59,7 +58,9 @@ function validate(body) {
         if (!["location","referrer","schedule","random"].includes(r.type) || !r.configuration || typeof r.configuration !== "object" || Array.isArray(r.configuration)) return null;
         if (!Array.isArray(r.targets) || !r.targets.length || r.targets.some(t => !Number.isInteger(t.index) || !destinations[t.index] || !Number.isInteger(t.weight) || t.weight < 1 || t.weight > 10000) || new Set(r.targets.map(t => t.index)).size !== r.targets.length) return null;
     }
-    return { name, destinations };
+    const slug = String(body.slug || "").trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/.test(slug) || ["dashboard","api","login","register","app","auth","admin","pricing"].includes(slug)) return null;
+    return { name, destinations, slug };
 }
 
 export async function POST(request) { return save(request, false); }
@@ -78,7 +79,7 @@ async function save(request, editing) {
             if (!id || !await owned(db, userId, id)) return reply({ error: "Enlace no encontrado." }, 404);
         } else {
             const link = check(await db.from("links").insert({ user_id: userId, name: valid.name,
-                slug: randomBytes(6).toString("hex"), type: "smart", status: "paused",
+                slug: valid.slug, type: "smart", status: "paused",
                 phone_number: valid.destinations[body.defaultIndex].phone_number, message: "" }).select("id").single());
             id = link.id;
         }
@@ -101,10 +102,10 @@ async function save(request, editing) {
         }
         check(await db.from("smart_links").update({ default_destination_id: dest[body.defaultIndex].id,
             published_at: body.publish === false ? null : new Date().toISOString() }).eq("link_id", id));
-        check(await db.from("links").update({ name: valid.name, status: body.publish === false ? "paused" : "active",
+        check(await db.from("links").update({ name: valid.name, slug: valid.slug, status: body.publish === false ? "paused" : "active",
             updated_at: new Date().toISOString() }).eq("id", id).eq("user_id", userId));
         return reply({ id });
-    } catch (error) { console.error("[SMART_LINK_SAVE]", error.code); return reply({ error: "No se pudo guardar. Si el enlace existía, revisa su estado antes de reintentar." }, 500); }
+    } catch (error) { if (error.code === "23505") return reply({ error: "Este slug ya está en uso." }, 409); console.error("[SMART_LINK_SAVE]", error.code); return reply({ error: "No se pudo guardar. Si el enlace existía, revisa su estado antes de reintentar." }, 500); }
 }
 
 export async function DELETE(request) {
