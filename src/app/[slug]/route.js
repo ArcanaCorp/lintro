@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { resolvePublicSmartLink } from "@/features/smart-links/services/smart-link.server";
 import { db } from "@/libs/supabase";
 
 export async function GET(request, { params }) {
@@ -6,10 +7,16 @@ export async function GET(request, { params }) {
         const { slug } = await params;
 
         // 1. Validar formato del slug
-        if (!/^[a-z0-9]{6,12}$/.test(slug)) {
+        if (!/^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/.test(slug)) {
             return new Response("Link no encontrado", {
                 status: 404,
             });
+        }
+
+        // Smart Links use a separate server-side resolver.
+        const smartUrl = await resolvePublicSmartLink(slug, request);
+        if (smartUrl) {
+            return NextResponse.redirect(smartUrl, { status: 307, headers: { "Cache-Control": "no-store" } });
         }
 
         // 2. Buscar link mediante RPC pública
