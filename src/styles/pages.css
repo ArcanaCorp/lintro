@@ -346,3 +346,7 @@
     .dashboard-stat-card strong { font-size: 24px; }
     .dashboard-home__panel { padding: 16px; }
 }
+
+.dashboard-links-table__head--actions { grid-template-columns: minmax(180px, 1.5fr) minmax(110px, 1fr) .7fr .7fr .8fr 110px; }
+.billing-note__source { display: block; margin-top: 7px; color: #7d8980; font-size: 10px; }
+.billing-note__source a { display: inline; margin: 0; }
