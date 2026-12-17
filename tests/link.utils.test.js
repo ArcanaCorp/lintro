@@ -1,10 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import {
-    buildPublicLink,
-    normalizeWhatsAppPhone,
-} from "../src/features/links/utils/link.utils.js";
+import { buildPublicLink, normalizeWhatsAppPhone } from "../src/features/links/utils/link.utils.js";
 
 test("buildPublicLink construye el enlace público", () => {
     assert.equal(buildPublicLink("abc123"), "https://lintro.link/abc123");

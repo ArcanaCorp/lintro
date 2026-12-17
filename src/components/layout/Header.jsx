@@ -21,9 +21,9 @@ export default function Header({ toggle }) {
                     <Link href="/#features" className={styles.navLink}>Características</Link>
                 </nav>
                 {isAuthenticated ? (
-                    <Link href="/dashboard" className={styles.cta}>Ir a mi panel <ArrowRight size={16} /></Link>
+                    <Link href="/dashboard" className={'btn btn--primary btn--sm'}>Ir a mi panel <ArrowRight size={16} /></Link>
                 ) : (
-                    <button type="button" className={styles.cta} onClick={toggle}>
+                    <button type="button" className={'btn btn--primary btn--sm'} onClick={toggle}>
                         Crea mi enlace gratis <ArrowRight size={16} />
                     </button>
                 )}

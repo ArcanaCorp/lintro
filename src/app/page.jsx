@@ -95,7 +95,7 @@ export default function Page() {
                     <div className="landing-container landing-account__inner">
                         <div>
                             <span className="landing-eyebrow">TU ESPACIO DE TRABAJO</span>
-                            <h2>Tus enlaces, organizados en un solo lugar.</h2>
+                            <h2 className="text-white">Tus enlaces, organizados en un solo lugar.</h2>
                             <p>Inicia sesión para guardar tus enlaces y tenerlos siempre a mano desde tu panel.</p>
                             <button type="button" className="btn btn--primary btn--lg" onClick={toggleModal}>Crear cuenta gratis <ArrowRight size={17} /></button>
                         </div>
