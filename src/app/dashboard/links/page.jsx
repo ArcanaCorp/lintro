@@ -24,6 +24,7 @@ export default function LinksPage() {
     }, [getLinks]);
 
     const filteredLinks = links.filter((link) => {
+        if (link.type === "smart") return false;
         const query = search.trim().toLowerCase();
         if (!query) return true;
         return [link.name, link.slug, link.phone_number]
