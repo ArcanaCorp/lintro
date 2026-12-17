@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import QRCode from "react-qr-code";
 import { Copy, Download, Ellipsis, Pencil, QrCode, Trash2, LockKeyhole, Pause, Play } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/libs/supabase/client";
 
 import PhoneInput from "@/components/ui/PhoneInput";
 import Modal from "@/components/ui/Modal";
@@ -79,6 +80,29 @@ export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdi
         }
     };
 
+    const toggleStatus = async () => {
+        if (busy) return;
+        const status = link.status === "paused" ? "active" : "paused";
+        setBusy(true);
+        try {
+            if (onSmartStatus) {
+                await onSmartStatus(link.id, status);
+            } else {
+                const { data, error } = await supabase.auth.getUser();
+                if (error || !data.user) throw error || new Error("Inicia sesión.");
+                const result = await supabase.from("links").update({ status })
+                    .eq("id", link.id).eq("user_id", data.user.id).select("id").single();
+                if (result.error) throw result.error;
+                await onChanged?.();
+                toast.success(status === "active" ? "Enlace activado." : "Enlace pausado.");
+            }
+        } catch (error) {
+            toast.error(error.message || "No se pudo cambiar el estado.");
+        } finally {
+            setBusy(false);
+        }
+    };
+
     const confirmDelete = async () => {
         setBusy(true);
         try {
@@ -119,10 +143,10 @@ export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdi
                             ) : (
                                 <button type="button" className="link-row__premium-lock" style={{cursor: "not-allowed"}} disabled><LockKeyhole size={12} /> Editar · Premium</button>
                             )}
-                            {onSmartStatus && <button type="button" disabled={pending} onClick={e => {
+                            <button type="button" disabled={busy || pending} onClick={e => {
                                 e.currentTarget.closest("details")?.removeAttribute("open");
-                                onSmartStatus(link.id, link.status === "paused" ? "active" : "paused");
-                            }}>{link.status === "paused" ? ( <><Play/> Activar enlace</> ) : (<><Pause/> Pausar enlace</>)}</button>}
+                                toggleStatus();
+                            }}>{link.status === "paused" ? <><Play size={14}/> Activar enlace</> : <><Pause size={14}/> Pausar enlace</>}</button>
                             <button type="button" className="is-danger" disabled={pending} onClick={e => {
                                 e.currentTarget.closest("details")?.removeAttribute("open"); setDeleteOpen(true);
                             }}><Trash2 size={14}/> Eliminar</button>
