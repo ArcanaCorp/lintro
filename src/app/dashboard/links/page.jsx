@@ -29,6 +29,7 @@ export default function LinksPage() {
 
     const handleCreated = () => {
         getLinks();
+        setIsCreateOpen(false);
     };
 
     return (
