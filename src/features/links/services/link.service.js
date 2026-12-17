@@ -7,7 +7,7 @@ const generateSlug = (length = 8) => {
     return Array.from(values, (value) => chars[value % chars.length]).join("");
 };
 
-export const createLink = async ({ phone, name = "Mi negocio", message = "" }) => {
+export const createLink = async ({ phone, name = "", message = "" }) => {
     try {
         const { data: authData, error: authError } = await supabase.auth.getUser();
         const userId = authError ? null : authData?.user?.id ?? null;
@@ -16,7 +16,7 @@ export const createLink = async ({ phone, name = "Mi negocio", message = "" }) =
         const payload = {
             user_id: userId,
             slug,
-            name,
+            name: name || "Mi negocio",
             phone_number: phone,
             message,
         };
