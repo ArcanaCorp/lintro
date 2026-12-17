@@ -1,3 +1,4 @@
-.logo {
-    height: 40px;
+.logo { height: 40px; width: auto; }
+@media (max-width: 760px) {
+    .logo { height: 34px; }
 }
