@@ -28,6 +28,14 @@ export async function GET(request) {
         const ctx = await context(request);
         if (ctx.failure) return ctx.failure;
         const { db, userId } = ctx;
+        const slug = new URL(request.url).searchParams.get("slug");
+        if (slug !== null) {
+            if (!/^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$/.test(slug) || ["dashboard","api","login","register","app","auth","admin","pricing"].includes(slug)) return reply({ available:false });
+            const exclude = new URL(request.url).searchParams.get("exclude");
+            let query = db.from("links").select("id").eq("slug",slug);
+            if (exclude && /^[0-9a-f-]{36}$/i.test(exclude) && await owned(db,userId,exclude)) query = query.neq("id",exclude);
+            return reply({ available: !check(await query.maybeSingle()) });
+        }
         const links = check(await db.from("links").select("*").eq("user_id", userId).eq("type", "smart").order("created_at", { ascending: false }));
         const result = await Promise.all(links.map(async link => {
             const [settings, destinations, rules, assignments, events] = await Promise.all([
@@ -37,7 +45,12 @@ export async function GET(request) {
                 db.from("smart_link_rule_destinations").select("*").eq("link_id", link.id),
                 db.from("smart_link_events").select("id", { count: "exact", head: true }).eq("link_id", link.id),
             ]);
-            return { ...link, settings: check(settings), destinations: check(destinations), rules: check(rules),
+            const ds = check(destinations);
+            const metrics = await Promise.all(ds.map(async d => {
+                const r = await db.from("smart_link_events").select("id",{ count:"exact",head:true }).eq("link_id",link.id).eq("destination_id",d.id);
+                return { id:d.id, visits:r.error ? null : r.count };
+            }));
+            return { ...link, metrics, settings:check(settings), destinations:ds, rules:check(rules),
                 assignments: check(assignments), visits: events.error ? null : events.count };
         }));
         return reply({ links: result });
@@ -110,13 +123,30 @@ async function save(request, editing) {
     } catch (error) { if (error.code === "23505") return reply({ error: "Este slug ya está en uso." }, 409); console.error("[SMART_LINK_SAVE]", error.code); return reply({ error: "No se pudo guardar. Si el enlace existía, revisa su estado antes de reintentar." }, 500); }
 }
 
+export async function PATCH(request) {
+    try {
+        const ctx = await context(request);
+        if (ctx.failure) return ctx.failure;
+        const { id,status } = await request.json();
+        if (!["active","paused"].includes(status)) return reply({ error:"Estado inválido." },400);
+        if (!id || !await owned(ctx.db,ctx.userId,id)) return reply({ error:"Enlace no encontrado." },404);
+        if (status === "active") {
+            const settings = check(await ctx.db.from("smart_links").select("default_destination_id").eq("link_id",id).maybeSingle());
+            if (!settings?.default_destination_id) return reply({ error:"Configura un destino primero." },400);
+            check(await ctx.db.from("smart_links").update({ published_at:new Date().toISOString() }).eq("link_id",id));
+        }
+        check(await ctx.db.from("links").update({ status,updated_at:new Date().toISOString() }).eq("id",id).eq("user_id",ctx.userId));
+        return reply({ ok:true });
+    } catch { return reply({ error:"No se pudo cambiar el estado." },500); }
+}
+
 export async function DELETE(request) {
     try {
         const ctx = await context(request);
         if (ctx.failure) return ctx.failure;
         const id = new URL(request.url).searchParams.get("id");
         if (!id || !await owned(ctx.db, ctx.userId, id)) return reply({ error: "Enlace no encontrado." }, 404);
-        check(await ctx.db.from("links").update({ status: "paused" }).eq("id", id).eq("user_id", ctx.userId));
+        check(await ctx.db.from("links").delete().eq("id",id).eq("user_id",ctx.userId).eq("type","smart"));
         return reply({ ok: true });
-    } catch { return reply({ error: "No se pudo pausar." }, 500); }
+    } catch { return reply({ error: "No se pudo eliminar." }, 500); }
 }
