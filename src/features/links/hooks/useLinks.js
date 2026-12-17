@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { getLinksAll } from "@/features/links/services/link.service";
 
 export const useLinks = () => {
@@ -8,7 +8,7 @@ export const useLinks = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const getLinks = async () => {
+    const getLinks = useCallback(async () => {
         setLoading(true);
         setError(null);
 
@@ -24,7 +24,7 @@ export const useLinks = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
     return {
         links,
