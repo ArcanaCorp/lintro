@@ -8,6 +8,9 @@ import {
 
 test("buildPublicLink construye el enlace público", () => {
     assert.equal(buildPublicLink("abc123"), "https://lintro.link/abc123");
+    assert.equal(buildPublicLink("https://lintro.link/abc123"), "https://lintro.link/abc123");
+    assert.equal(buildPublicLink("lintro.link/abc123"), "https://lintro.link/abc123");
+    assert.equal(buildPublicLink("https://lintro.link/https://lintro.link/abc123"), "https://lintro.link/abc123");
 });
 
 test("normalizeWhatsAppPhone agrega el código de Perú por defecto", () => {
