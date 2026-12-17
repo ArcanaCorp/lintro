@@ -47,12 +47,21 @@ export const getLinksAll = async () => {
         const { data: authData, error: authError } = await supabase.auth.getUser();
         const userId = authError ? null : authData?.user?.id ?? null;
 
-        let query = supabase.from("links").select("*");
-        query = userId
-            ? query.eq("user_id", userId)
-            : query.is("user_id", null);
+        // Los enlaces anónimos no tienen un propietario consultable desde el panel.
+        // No listar todos los registros con user_id NULL a visitantes.
+        if (!userId) {
+            return {
+                ok: true,
+                data: [],
+                error: null,
+                message: "No hay una sesión autenticada.",
+            };
+        }
 
-        const { data, error } = await query;
+        const { data, error } = await supabase
+            .from("links")
+            .select("*")
+            .eq("user_id", userId);
         if (error) throw error;
 
         return {
