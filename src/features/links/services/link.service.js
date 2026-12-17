@@ -85,6 +85,22 @@ export const updateLink = async (linkId, values) => {
     const { data: authData, error: authError } = await supabase.auth.getUser();
     if (authError || !authData?.user) throw authError || new Error("Debes iniciar sesión.");
 
+    const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("plan")
+        .eq("id", authData.user.id)
+        .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    const isPremium = ["premium", "pro", "paid"].includes(
+        String(profile?.plan ?? "free").toLowerCase()
+    );
+
+    if (!isPremium) {
+        throw new Error("Editar enlaces es una función Premium. Consulta los planes en Facturación.");
+    }
+
     const { data, error } = await supabase
         .from("links")
         .update({
