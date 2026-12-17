@@ -1,19 +1,17 @@
-.rowA {
-    background-color: var(--color-accent);
-}
-
-.rowB {
-    width: 100%;
-}
-
+.rowA { background-color: var(--color-accent); }
+.rowB { width: 100%; }
 .content {
-    width: 90%;
+    width: min(90%, 1200px);
     margin: auto;
     display: flex;
     gap: var(--space-md);
     flex-direction: column;
 }
-
-.logo {
-    height: 50px;
+.logo { height: 50px; width: auto; }
+@media (max-width: 760px) {
+    .content > div { align-items: flex-start; flex-direction: column; gap: 20px; }
+    .content ul { align-items: flex-start; flex-wrap: wrap; gap: 6px; }
+    .content ul .btn { padding-inline: 8px; font-size: 12px; }
+    .rowA > div { width: min(90%, 520px) !important; padding-block: 36px; }
+    .rowA h2 { font-size: clamp(26px, 7vw, 36px); }
 }
