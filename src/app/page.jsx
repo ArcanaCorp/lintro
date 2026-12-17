@@ -1,13 +1,21 @@
-import FormLink from "@/components/features/FormLink";
+'use client';
+import FormLink from "@/components/features/(landing)/FormLink";
+import ModalLogin from "@/components/features/(landing)/ModalLogin";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { ArrowRight, Copy, QrCode, UserRoundX, Zap } from "lucide-react";
+import { useState } from "react";
 
 export default function Page () {
+
+    const [ viewModal, setViewModal ] = useState(false);
+
+    const toggleModal = () => setViewModal(!viewModal);
+
     return (
         <>
-            <Header/>
+            <Header toggle={toggleModal}/>
             <main className="w-full">
                 <section id="hero" className="w-full h py-md" style={{"--h": "calc(100dvh - 60px)"}}>
                     <div className="w m-auto h-full flex items-center gap-lg" style={{"--w": "90%"}}>
@@ -161,6 +169,7 @@ export default function Page () {
                 </section>
             </main>
             <Footer/>
+            {viewModal && ( <ModalLogin toggle={toggleModal}/> )}
         </>
     )
 }

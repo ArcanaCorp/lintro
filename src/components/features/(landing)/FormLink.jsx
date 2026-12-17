@@ -1,5 +1,6 @@
 'use client';
 
+import { useAuth } from "@/context/AuthContext";
 import { copyToClipboard } from "@/helpers/link.helper";
 import { createLink } from "@/services/link.service";
 import { useState } from "react";
@@ -8,6 +9,8 @@ import { toast } from "sonner";
 
 export default function FormLink () {
 
+    const { isAuthenticated } = useAuth();
+    const [ name, setName ] = useState('');
     const [ phone, setPhone ] = useState('');
     const [ message, setMessage ] = useState('');
     const [ loading, setLoading ] = useState(false);
@@ -79,9 +82,7 @@ export default function FormLink () {
 
         try {
             
-            const result = await createLink({phone, message});
-
-            console.log(result);
+            const result = await createLink({phone, name, message});
 
             if (!result.success) return toast.warning('Alerta', { description: 'No se pudo completar la acción' })
 
@@ -98,7 +99,7 @@ export default function FormLink () {
 
     return (
         <div className="w-full flex justify-end">
-            <div className="w card" style={{"--mxw": "80%"}}>
+            <div className="w card shadow-md" style={{"--mxw": "80%"}}>
                 {!data ? (
                     <>
                         <div className="card__heading">
@@ -106,6 +107,15 @@ export default function FormLink () {
                             <p className="card__description">Completa los datos y obtén tu enlace personalizado al instante.</p>
                         </div>
                         <form className="card__body flex flex-col gap-md" onSubmit={onSubmit}>
+                            {isAuthenticated && (
+                                <div className="input-field">
+                                    <label className="input-label" htmlFor="namelink">
+                                        Nombre del link
+                                        <span className="input-required">*</span>
+                                    </label>
+                                    <input id="namelink" className="input" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej. Campaña 1" disabled={loading}/>
+                                </div>
+                            )}
                             <div className="input-field">
                                 <label className="input-label" htmlFor="phone">
                                     Número de WhatsApp

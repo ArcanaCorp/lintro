@@ -91,6 +91,10 @@
     background-color: var(--color-accent);
 }
 
+.badge--soft {
+    background-color: var(--color-primary-soft);
+}
+
 
 /* SUCCESS */
 

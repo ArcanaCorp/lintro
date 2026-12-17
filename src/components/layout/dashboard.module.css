@@ -1,0 +1,33 @@
+.dashboard {
+    width: 100dvw;
+    height: 100dvh;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+}
+
+.dashboardCollapse {
+    grid-template-columns: 60px 1fr;
+}
+
+.main {
+    width: calc(100dvw - 300px);
+    padding: 1rem;
+}
+
+.mainCollapse {
+    width: calc(100dvw - 60px);
+}
+
+.box {
+    width: 100%;
+    height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    padding: var(--space-3xl);
+    border-radius: var(--border-radius-lg);
+    background-color: var(--color-white);
+}
+
+.box::-webkit-scrollbar {
+    display: none;
+}

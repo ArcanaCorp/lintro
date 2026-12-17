@@ -10,11 +10,7 @@ const generateSlug = (length = 8) => {
     ).join("");
 };
 
-export const createLink = async ({
-    phone,
-    name = "Mi negocio",
-    message = ""
-}) => {
+export const createLink = async ({ phone, name = "Mi negocio", message = "" }) => {
     try {
         // Obtener usuario si existe una sesión
         let userId = null;
@@ -71,3 +67,42 @@ export const createLink = async ({
         };
     }
 };
+
+export const getLinksAll = async () => {
+    try {
+
+        let userId = null;
+
+        try {
+            const { data, error } = await db.auth.getUser();
+
+            if (!error && data?.user) {
+                userId = data.user.id;
+            }
+        } catch {
+            userId = null;
+        }
+
+        const { data, error } = await db
+            .from('links')
+            .select('*')
+            .eq('user_id', userId)
+
+        if (error) throw new Error("Error al obtener los links.");
+        
+            return {
+                ok: true,
+                data,
+                error,
+                message: 'Éxito'
+            }
+
+    } catch (error) {
+        return {
+            ok: false,
+            data: null,
+            error,
+            message: error.message
+        }
+    }
+}

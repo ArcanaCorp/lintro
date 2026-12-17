@@ -1,6 +1,12 @@
+'use client';
+import { useAuth } from '@/context/AuthContext';
 import styles from './header.module.css'
+import Link from 'next/link';
 
-export default function Header () {
+export default function Header ({ toggle }) {
+
+    const { isAuthenticated } = useAuth();
+
     return (
         <header className="w-full bg-page h" style={{"--h": "60px"}}>
             <div className="w h-full m-auto flex items-center justify-between gap-md" style={{"--w": "90%"}}>
@@ -14,7 +20,11 @@ export default function Header () {
                         <li><a href="/" className='btn'>Acerca de</a></li>
                     </ul>
                 </nav>
-                <a href="/" className='btn btn--primary'>Create my free link</a>
+                {isAuthenticated ? (
+                    <Link href={'/dashboard'} className='btn btn--primary'>Ir a mi panel</Link>
+                ) : (
+                    <button className='btn btn--primary' onClick={toggle}>Crea mi enlace gratuito</button>
+                )}
             </div>
         </header>
     )
