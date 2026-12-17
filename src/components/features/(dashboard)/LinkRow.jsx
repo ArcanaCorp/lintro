@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import QRCode from "react-qr-code";
-import { Copy, Download, Ellipsis, Pencil, QrCode, Trash2, LockKeyhole } from "lucide-react";
+import { Copy, Download, Ellipsis, Pencil, QrCode, Trash2, LockKeyhole, Pause, Play } from "lucide-react";
 import { toast } from "sonner";
 
 import PhoneInput from "@/components/ui/PhoneInput";
@@ -122,7 +122,7 @@ export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdi
                             {onSmartStatus && <button type="button" disabled={pending} onClick={e => {
                                 e.currentTarget.closest("details")?.removeAttribute("open");
                                 onSmartStatus(link.id, link.status === "paused" ? "active" : "paused");
-                            }}>{link.status === "paused" ? "Activar enlace" : "Pausar enlace"}</button>}
+                            }}>{link.status === "paused" ? ( <><Play/> Activar enlace</> ) : (<><Pause/> Pausar enlace</>)}</button>}
                             <button type="button" className="is-danger" disabled={pending} onClick={e => {
                                 e.currentTarget.closest("details")?.removeAttribute("open"); setDeleteOpen(true);
                             }}><Trash2 size={14}/> Eliminar</button>

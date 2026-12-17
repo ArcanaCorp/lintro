@@ -18,12 +18,16 @@ body.modal-open {
 .modal {
     width: min(100%, 520px);
     max-height: min(90dvh, 860px);
-    overflow: auto;
+    overflow-y: auto;
     border: 1px solid rgb(255 255 255 / 70%);
     border-radius: 20px;
     background: var(--color-white);
     box-shadow: 0 24px 80px rgb(0 0 0 / 22%);
     animation: modal-rise-in 180ms ease-out;
+}
+
+.modal::-webkit-scrollbar {
+    display: none;
 }
 
 .modal--sm { max-width: 440px; }
