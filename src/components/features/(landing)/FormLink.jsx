@@ -6,7 +6,7 @@ import { ArrowLeft, Check, Copy, Download, Link2, MessageCircle, QrCode, Sparkle
 import { toast } from "sonner";
 
 import { useAuth } from "@/context/AuthContext";
-import { copyToClipboard } from "@/helpers/link.helper";
+import { buildPublicLink, copyToClipboard } from "@/helpers/link.helper";
 import { createLink } from "@/features/links/services/link.service";
 
 export default function FormLink({ compact = false, onCreated }) {
@@ -18,10 +18,10 @@ export default function FormLink({ compact = false, onCreated }) {
     const [loading, setLoading] = useState(false);
     const [data, setData] = useState(null);
 
-    const fullUrl = data ? `https://lintro.link/${data.slug}` : "";
+    const fullUrl = data ? buildPublicLink(data.slug) : "";
 
     const onCopied = async () => {
-        const copied = await copyToClipboard(fullUrl);
+        const copied = await copyToClipboard(data?.slug);
         if (copied) toast.success("Enlace copiado al portapapeles.");
         else toast.error("No se pudo copiar el enlace.");
     };
