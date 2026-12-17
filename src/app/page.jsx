@@ -46,7 +46,7 @@ export default function Page() {
                     </div>
                 </section>
 
-                <section className="landing-section landing-section--steps">
+                <section id="steps" className="landing-section landing-section--steps">
                     <div className="landing-container">
                         <div className="landing-section__heading">
                             <span className="landing-eyebrow">ASÍ DE FÁCIL</span>
@@ -76,7 +76,7 @@ export default function Page() {
                     </div>
                 </section>
 
-                <section className="landing-section">
+                <section id="features" className="landing-section">
                     <div className="landing-container">
                         <div className="landing-section__heading">
                             <span className="landing-eyebrow">HECHO PARA CONECTAR</span>
