@@ -1,55 +1,43 @@
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { X } from "lucide-react";
 
-import { authService } from "@/services/auth.service";
+import Modal from "@/components/ui/Modal";
+import { authService } from "@/features/auth/services/auth.service";
 
 export default function ModalLogin({ toggle }) {
     const router = useRouter();
-
     const [mode, setMode] = useState("login");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
 
     const isRegister = mode === "register";
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
+    const handleSubmit = async (event) => {
+        event.preventDefault();
         setError("");
         setMessage("");
         setLoading(true);
 
         try {
-            let data;
+            const data = isRegister
+                ? await authService.signUp(email, password)
+                : await authService.signIn(email, password);
 
-            if (isRegister) {
-                data = await authService.signUp(email, password);
-
-                // Si Supabase requiere confirmar el correo
-                if (!data.session) {
-                    setMessage(
-                        "Cuenta creada. Revisa tu correo para confirmar tu registro."
-                    );
-                    return;
-                }
-            } else {
-                data = await authService.signIn(email, password);
+            if (isRegister && !data.session) {
+                setMessage("Cuenta creada. Revisa tu correo para confirmar tu registro.");
+                return;
             }
 
             toggle?.();
-            router.push("/dashboard");
+            router.replace("/dashboard");
             router.refresh();
-
-        } catch (error) {
-            setError(error.message || "No se pudo autenticar.");
+        } catch (requestError) {
+            setError(requestError.message || "No se pudo autenticar.");
         } finally {
             setLoading(false);
         }
@@ -61,135 +49,85 @@ export default function ModalLogin({ toggle }) {
 
         try {
             await authService.signInWithGoogle();
-        } catch (error) {
-            setError(error.message || "Error al conectar con Google.");
+        } catch (requestError) {
+            setError(requestError.message || "Error al conectar con Google.");
             setLoading(false);
         }
     };
 
     return (
-        <div
-            className="fixed w-full h-full grid-center bg-overflow"
-            style={{ top: "0", left: "0", zIndex: 1000 }}
+        <Modal
+            isOpen
+            onClose={toggle}
+            title={isRegister ? "Crea tu cuenta" : "Inicia sesión"}
+            description="Accede a tu espacio y administra tus enlaces desde un solo lugar."
+            size="sm"
         >
-            <div
-                className="w bg-white border rounded-lg p-lg"
-                style={{ "--w": "30%" }}
-            >
-                <div className="w-full flex items-center justify-between border-bottom">
-                    <h4>
-                        {isRegister ? "Crea tu cuenta" : "Inicia sesión"}
-                    </h4>
-
-                    <button
-                        type="button"
-                        className="btn--icon btn--ghost"
-                        onClick={toggle}
-                        aria-label="Cerrar"
-                    >
-                        <X strokeWidth={1.5} />
-                    </button>
+            <form onSubmit={handleSubmit} className="auth-form">
+                <div className="input-field">
+                    <label className="input-label" htmlFor="auth-email">Correo electrónico</label>
+                    <input
+                        id="auth-email"
+                        className="input"
+                        type="email"
+                        placeholder="tu@correo.com"
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                        autoComplete="email"
+                        required
+                    />
                 </div>
 
-                <form
-                    onSubmit={handleSubmit}
-                    className="w-full py-md flex flex-column gap-lg"
-                >
-                    <div className="input-field">
-                        <label className="input-label">
-                            Correo electrónico
-                        </label>
+                <div className="input-field">
+                    <label className="input-label" htmlFor="auth-password">Contraseña</label>
+                    <input
+                        id="auth-password"
+                        className="input"
+                        type="password"
+                        placeholder="Tu contraseña"
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                        autoComplete={isRegister ? "new-password" : "current-password"}
+                        minLength={6}
+                        required
+                    />
+                </div>
 
-                        <input
-                            className="input"
-                            type="email"
-                            placeholder="Correo electrónico"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            autoComplete="email"
-                            required
-                        />
-                    </div>
+                {error && <p className="form-message form-message--error" role="alert">{error}</p>}
+                {message && <p className="form-message form-message--success" role="status">{message}</p>}
 
-                    <div className="input-field">
-                        <label className="input-label">
-                            Contraseña
-                        </label>
+                <button type="submit" className="btn btn--primary btn--full" disabled={loading}>
+                    {loading ? "Procesando..." : isRegister ? "Crear cuenta" : "Iniciar sesión"}
+                </button>
+            </form>
 
-                        <input
-                            className="input"
-                            type="password"
-                            placeholder="Contraseña"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            autoComplete={
-                                isRegister
-                                    ? "new-password"
-                                    : "current-password"
-                            }
-                            minLength={6}
-                            required
-                        />
-                    </div>
+            <div className="modal__separator"><span>o continúa con</span></div>
 
-                    {error && (
-                        <p className="text-error" role="alert">
-                            {error}
-                        </p>
-                    )}
+            <button
+                type="button"
+                className="btn btn--outline btn--full"
+                onClick={handleGoogle}
+                disabled={loading}
+            >
+                <span className="google-mark" aria-hidden="true">G</span>
+                Continuar con Google
+            </button>
 
-                    {message && (
-                        <p role="status">
-                            {message}
-                        </p>
-                    )}
-
-                    <button
-                        type="submit"
-                        className="btn btn--full btn--primary"
-                        disabled={loading}
-                    >
-                        {loading
-                            ? "Procesando..."
-                            : isRegister
-                                ? "Crear cuenta"
-                                : "Iniciar sesión"}
-                    </button>
-                </form>
-
-                <div className="w-full bg-border h my-lg"
-                    style={{ "--h": "1px" }}
-                />
-
+            <p className="auth-switch">
+                {isRegister ? "¿Ya tienes una cuenta?" : "¿Todavía no tienes una cuenta?"}
+                {" "}
                 <button
                     type="button"
-                    className="btn btn--ghost btn--full"
-                    onClick={handleGoogle}
-                    disabled={loading}
+                    className="text-primary font-semibold"
+                    onClick={() => {
+                        setMode(isRegister ? "login" : "register");
+                        setError("");
+                        setMessage("");
+                    }}
                 >
-                    Continuar con Google
+                    {isRegister ? "Inicia sesión" : "Regístrate"}
                 </button>
-
-                <p className="text-center mt-lg">
-                    {isRegister
-                        ? "¿Ya tienes una cuenta?"
-                        : "¿Todavía no tienes una cuenta?"}
-
-                    {" "}
-
-                    <button
-                        type="button"
-                        className="text-primary"
-                        onClick={() => {
-                            setMode(isRegister ? "login" : "register");
-                            setError("");
-                            setMessage("");
-                        }}
-                    >
-                        {isRegister ? "Inicia sesión" : "Regístrate"}
-                    </button>
-                </p>
-            </div>
-        </div>
+            </p>
+        </Modal>
     );
 }

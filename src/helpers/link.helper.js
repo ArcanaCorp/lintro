@@ -1,10 +1,6 @@
-export const copyToClipboard = async (text) => {
-    try {
-        const url = `https://lintro.link/${text}`
-        await navigator.clipboard.writeText(url);
-        return true;
-    } catch (error) {
-        console.error("Error al copiar al portapapeles:", error);
-        return false;
-    }
-}
+// Compatibilidad temporal: las utilidades de enlaces viven en features/links.
+export {
+    buildPublicLink,
+    copyToClipboard,
+    normalizeWhatsAppPhone,
+} from "@/features/links/utils/link.utils";

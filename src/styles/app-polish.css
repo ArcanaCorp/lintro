@@ -1,0 +1,13 @@
+/* Shared interaction and dashboard polish */
+.btn { box-shadow: 0 1px 2px rgb(0 0 0 / 4%); }
+.btn:hover:not(:disabled) { box-shadow: 0 4px 12px rgb(0 53 30 / 10%); }
+.btn--ghost, .btn--icon { box-shadow: none; }
+.card { border-color: #e8ece9; box-shadow: 0 2px 12px rgb(0 0 0 / 3%); }
+.input, .textarea, select { border-color: #e1e7e2; }
+.input:focus, .textarea:focus, select:focus { border-color: #079b50; box-shadow: 0 0 0 3px #06f98820; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::placeholder { color: #9aa39c; }
+@media (max-width: 600px) {
+    .card { padding: 18px; }
+    .btn { min-height: 42px; }
+}

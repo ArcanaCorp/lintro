@@ -1,175 +1,119 @@
-'use client';
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Check, Copy, QrCode, Sparkles, UserRound, Zap } from "lucide-react";
+import { IconBrandWhatsapp } from "@tabler/icons-react";
+
 import FormLink from "@/components/features/(landing)/FormLink";
 import ModalLogin from "@/components/features/(landing)/ModalLogin";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { IconBrandWhatsapp } from "@tabler/icons-react";
-import { ArrowRight, Copy, QrCode, UserRoundX, Zap } from "lucide-react";
-import { useState } from "react";
 
-export default function Page () {
-
-    const [ viewModal, setViewModal ] = useState(false);
-
-    const toggleModal = () => setViewModal(!viewModal);
+export default function Page() {
+    const [viewModal, setViewModal] = useState(false);
+    const toggleModal = () => setViewModal((current) => !current);
 
     return (
         <>
-            <Header toggle={toggleModal}/>
-            <main className="w-full">
-                <section id="hero" className="w-full h py-md" style={{"--h": "calc(100dvh - 60px)"}}>
-                    <div className="w m-auto h-full flex items-center gap-lg" style={{"--w": "90%"}}>
-                        <div className="w-full flex flex-column items-start gap-lg">
-                            <span className="badge badge--secondary badge-sm">GENERADOR GRATUITO DE ENLACES DE WHATSAPP</span>
-                            <h1 className="text-5xl">Crea tu enlace de <span className="text-accent">WhatsApp</span> en segundos.</h1>
-                            <p className="text-sm">Facilita que las personas se pongan en contacto contigo. Crea un enlace de WhatsApp personalizado con un mensaje predefinido y un código QR, totalmente gratis.</p>
-                            <div className="flex gap-sm">
-                                <span className="badge badge--neutral"><UserRoundX/> No se requiere registro.</span>
-                                <span className="badge badge--neutral"><Zap/> Listo en segundos.</span>
-                                <span className="badge badge--neutral"><QrCode/> Código QR gratuito incluido.</span>
+            <Header toggle={toggleModal} />
+            <main className="landing-page">
+                <section id="hero" className="landing-hero">
+                    <div className="landing-hero__glow" aria-hidden="true" />
+                    <div className="landing-container landing-hero__grid">
+                        <div className="landing-hero__copy">
+                            <span className="landing-eyebrow"><Sparkles size={14} /> TU PUERTA DIRECTA A WHATSAPP</span>
+                            <h1>Crea tu enlace de <span>WhatsApp</span> en segundos.</h1>
+                            <p className="landing-hero__lead">Haz que sea más fácil contactarte. Genera un enlace corto con un mensaje listo para enviar y un código QR para compartirlo donde quieras.</p>
+
+                            <div className="landing-benefits">
+                                <span><Check size={15} /> Gratis para empezar</span>
+                                <span><Zap size={15} /> Listo al instante</span>
+                                <span><QrCode size={15} /> QR incluido</span>
                             </div>
-                            <div className="bg-white w-auto flex gap-md items-center px-md py-lg rounded border-secondary">
-                                <span className="badge badge--lg badge--neutral">lintro.link/kq6cn8</span>
-                                <ArrowRight size={12} strokeWidth={1.2} stroke="#888888"/>
-                                <span className="badge badge--lg badge--neutral"><QrCode/></span>
-                                <ArrowRight size={12} strokeWidth={1.2} stroke="#888888"/>
-                                <span className="badge badge--lg badge--secondary"><IconBrandWhatsapp strokeWidth={1.2} /> Whatsapp</span>
+
+                            <div className="landing-preview" aria-label="Ejemplo de enlace de WhatsApp">
+                                <div className="landing-preview__link"><Link2Icon /> lintro.link/a8k2m9</div>
+                                <ArrowRight size={17} />
+                                <div className="landing-preview__whatsapp"><IconBrandWhatsapp size={19} /> WhatsApp</div>
                             </div>
+                            <p className="landing-hero__hint"><UserRound size={14} /> Puedes crear tu primer enlace sin registrarte.</p>
                         </div>
-                        <FormLink/>
-                    </div>
-                </section>
-                <section className="bg-white">
-                    <div className="w m-auto py-5xl flex flex-column gap-xl" style={{"--w": "90%"}}>
-                        <h2 className="w" style={{"--mxw": "40%"}}>De la idea a la conexión en tres sencillos pasos.</h2>
-                        <div className="w-full flex gap-md">
-                            <div className="w-full card card--subtle">
-                                <h3>1. Introduce tus datos</h3>
-                                <p>Añade tu número de WhatsApp y un mensaje opcional.</p>
-                            </div>
-                            <div className="w-full card card--subtle">
-                                <h3>2. Obtén tu enlace personalizado</h3>
-                                <p>Lintro crea al instante un enlace corto y un código QR.</p>
-                            </div>
-                            <div className="w-full card card--subtle">
-                                <h3>3. Comparte y conecta</h3>
-                                <p>Comparte tu enlace en cualquier lugar y permite que las personas te contacten directamente.</p>
-                            </div>
+
+                        <div className="landing-hero__form">
+                            <FormLink />
                         </div>
                     </div>
                 </section>
-                <section>
-                    <div className="w m-auto py-5xl flex flex-column gap-xl" style={{"--w": "90%"}}>
-                        <h2 className="w" style={{"--mxw": "40%"}}>Todo lo que necesitas para facilitar la conexión.</h2>
-                        <div className="w-full flex gap-md">
-                            <div className="w-full card card--default">
-                                <h3>Enlaces personalizados de WhatsApp</h3>
-                                <p>Crea enlaces cortos y personalizados que lleven a las personas directamente a tu WhatsApp.</p>
-                            </div>
-                            <div className="w-full card card--default">
-                                <h3>Incluye códigos QR</h3>
-                                <p>Genera y descarga un código QR para tu enlace, listo para imprimir o compartir.</p>
-                            </div>
-                            <div className="w-full card card--default">
-                                <h3>No requiere registro</h3>
-                                <p>Empieza a crear enlaces de inmediato. Sin necesidad de cuenta ni configuraciones complicadas.</p>
-                            </div>
-                            <div className="w-full card card--default">
-                                <h3>Gestiona tus enlaces</h3>
-                                <p>Crea una cuenta para guardar, editar, pausar y realizar un seguimiento de tus enlaces.</p>
-                            </div>
+
+                <section id="steps" className="landing-section landing-section--steps">
+                    <div className="landing-container">
+                        <div className="landing-section__heading">
+                            <span className="landing-eyebrow">ASÍ DE FÁCIL</span>
+                            <h2>De la idea a la conexión en tres pasos.</h2>
+                            <p>Sin herramientas complicadas. Solo lo que necesitas para empezar a conversar.</p>
+                        </div>
+                        <div className="landing-steps">
+                            <article className="landing-step-card">
+                                <span className="landing-step-card__number">01</span>
+                                <div className="landing-step-card__icon"><UserRound size={22} /></div>
+                                <h3>Completa tus datos</h3>
+                                <p>Escribe tu número de WhatsApp y, si quieres, un mensaje de bienvenida.</p>
+                            </article>
+                            <article className="landing-step-card">
+                                <span className="landing-step-card__number">02</span>
+                                <div className="landing-step-card__icon"><Link2Icon /></div>
+                                <h3>Genera tu enlace</h3>
+                                <p>Obtén una dirección corta y un código QR que puedes descargar.</p>
+                            </article>
+                            <article className="landing-step-card">
+                                <span className="landing-step-card__number">03</span>
+                                <div className="landing-step-card__icon"><IconBrandWhatsapp size={22} /></div>
+                                <h3>Compártelo</h3>
+                                <p>Colócalo en tus redes, anuncios, tarjetas o donde tus clientes te encuentren.</p>
+                            </article>
                         </div>
                     </div>
                 </section>
-                <section className="bg-white">
-                    <div className="w m-auto py-5xl flex items-center justify-between gap-xl" style={{"--w": "90%"}}>
-                        <div className="w flex flex-column gap-md items-start" style={{"--mww": "40%"}}>
-                            <h2 className="text-4xl">Tus enlaces. Todo en un mismo lugar.</h2>
-                            <p className="text-md text-muted">Empieza sin una cuenta. Crea una cuando quieras guardar y gestionar tus enlaces.</p>
-                            <a className="btn btn--secondary" href="/">Crea una cuenta gratuita</a>
+
+                <section id="features" className="landing-section">
+                    <div className="landing-container">
+                        <div className="landing-section__heading">
+                            <span className="landing-eyebrow">HECHO PARA CONECTAR</span>
+                            <h2>Todo lo esencial, sin complicaciones.</h2>
                         </div>
-                        <div className="w flex justify-end" style={{"--mnw": "50%"}}>
-                            <div className="w card card--subtle" style={{"--w": "80%"}}>
-                                <div className="flex items-center justify-between">
-                                    <h4>Enlaces guardados</h4>
-                                    <p className="text-sm font-medium">Clicks</p>
-                                </div>
-                                <div className="flex flex-column gap-md">
-                                    <div className="w-full bg-white border p-md rounded-sm flex items-center justify-between">
-                                        <div>
-                                            <p className="text-sm font-medium text-primary">lintro.link/kq6cn8</p>
-                                            <span className="text-xs text-muted">WhatsApp principal de ventas</span>
-                                        </div>
-                                        <div className="flex gap-sm">
-                                            <span className="badge badge--sm badge--success">Activo</span>
-                                            <span className="badge badge--sm">142</span>
-                                            <button className="badge badge--sm badge--neutral"><Copy size={10} /></button>
-                                        </div>
-                                    </div>
-                                    <div className="w-full bg-white border p-md rounded-sm flex items-center justify-between">
-                                        <div>
-                                            <p className="text-sm font-medium text-primary">lintro.link/kq6cn8</p>
-                                            <span className="text-xs text-muted">WhatsApp principal de ventas</span>
-                                        </div>
-                                        <div className="flex gap-sm">
-                                            <span className="badge badge--sm badge--info">Borrador</span>
-                                            <span className="badge badge--sm">89</span>
-                                            <button className="badge badge--sm badge--neutral"><Copy size={10} /></button>
-                                        </div>
-                                    </div>
-                                    <div className="w-full bg-white border p-md rounded-sm flex items-center justify-between">
-                                        <div>
-                                            <p className="text-sm font-medium text-primary">lintro.link/1qxcnm</p>
-                                            <span className="text-xs text-muted">WhatsApp secundario de ventas</span>
-                                        </div>
-                                        <div className="flex gap-sm">
-                                            <span className="badge badge--sm badge--neutral">Pausado</span>
-                                            <span className="badge badge--sm">2</span>
-                                            <button className="badge badge--sm badge--neutral"><Copy size={10} /></button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div className="landing-feature-grid">
+                            <article className="landing-feature-card"><QrCode /><h3>Código QR listo</h3><p>Descarga tu QR y úsalo en piezas impresas o digitales.</p></article>
+                            <article className="landing-feature-card"><Zap /><h3>Creación inmediata</h3><p>Genera tu enlace en segundos, sin instalar nada.</p></article>
+                            <article className="landing-feature-card"><UserRound /><h3>Sin registro obligatorio</h3><p>Empieza gratis y crea una cuenta cuando quieras guardar tus enlaces.</p></article>
+                            <article className="landing-feature-card"><Copy /><h3>Gestión desde tu panel</h3><p>Con una cuenta puedes organizar y consultar tus enlaces.</p></article>
                         </div>
                     </div>
                 </section>
-                <section>
-                    <div className="w m-auto py-5xl flex flex-column gap-xl" style={{"--w": "90%"}}>
-                        <h2 className="w" style={{"--mxw": "40%"}}>Más herramientas útiles. Una plataforma sencilla.</h2>
-                        <div className="w-full flex gap-md">
-                            <div className="w-full card">
-                                <div>
-                                    <span>Muy pronto</span>
-                                </div>
-                                <div>
-                                    <h3>Acortador de URL</h3>
-                                    <p>Convierte URL largas en enlaces cortos y fáciles de compartir.</p>
-                                </div>
-                            </div>
-                            <div className="w-full card">
-                                <div>
-                                    <span>Muy pronto</span>
-                                </div>
-                                <div>
-                                    <h3>Generador de códigos QR</h3>
-                                    <p>Crea códigos QR para cualquier destino.</p>
-                                </div>
-                            </div>
-                            <div className="w-full card">
-                                <div>
-                                    <span>Muy pronto</span>
-                                </div>
-                                <div>
-                                    <h3>Enlace en la biografía</h3>
-                                    <p>Reúne tus enlaces importantes en una sola página sencilla.</p>
-                                </div>
-                            </div>
+
+                <section className="landing-account">
+                    <div className="landing-container landing-account__inner">
+                        <div>
+                            <span className="landing-eyebrow">TU ESPACIO DE TRABAJO</span>
+                            <h2 className="text-white">Tus enlaces, organizados en un solo lugar.</h2>
+                            <p>Inicia sesión para guardar tus enlaces y tenerlos siempre a mano desde tu panel.</p>
+                            <button type="button" className="btn btn--primary btn--lg" onClick={toggleModal}>Crear cuenta gratis <ArrowRight size={17} /></button>
+                        </div>
+                        <div className="landing-account-preview">
+                            <div className="landing-account-preview__top"><strong>Mis enlaces</strong><span>Vista previa</span></div>
+                            <div className="landing-account-preview__row"><span className="landing-account-preview__symbol"><IconBrandWhatsapp /></span><div><strong>Atención al cliente</strong><small>lintro.link/a8k2m9</small></div><span className="landing-status">Activo</span></div>
+                            <div className="landing-account-preview__row"><span className="landing-account-preview__symbol"><IconBrandWhatsapp /></span><div><strong>Consultas y ventas</strong><small>lintro.link/q3m7x1</small></div><span className="landing-status">Activo</span></div>
+                            <div className="landing-account-preview__footer"><span>Enlaces organizados</span><span>Tu negocio, más cerca.</span></div>
                         </div>
                     </div>
                 </section>
             </main>
-            <Footer/>
-            {viewModal && ( <ModalLogin toggle={toggleModal}/> )}
+            <Footer />
+            {viewModal && <ModalLogin toggle={toggleModal} />}
         </>
-    )
+    );
+}
+
+function Link2Icon() {
+    return <span className="link2-symbol" aria-hidden="true">↗</span>;
 }
