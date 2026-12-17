@@ -5,12 +5,13 @@ import QRCode from "react-qr-code";
 import { Copy, Download, Ellipsis, Pencil, QrCode, Trash2, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
 
+import PhoneInput from "@/components/ui/PhoneInput";
 import Modal from "@/components/ui/Modal";
 import { formatDate } from "@/helpers/formatted";
 import { buildPublicLink, copyToClipboard } from "@/helpers/link.helper";
 import { deleteLink, updateLink } from "@/features/links/services/link.service";
 
-export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdit, onSmartPause, pending = false }) {
+export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdit, onSmartPause, onSmartStatus, onSmartDelete, pending = false }) {
     const [qrOpen, setQrOpen] = useState(false);
     const [editOpen, setEditOpen] = useState(false);
     const [deleteOpen, setDeleteOpen] = useState(false);
@@ -81,8 +82,8 @@ export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdi
     const confirmDelete = async () => {
         setBusy(true);
         try {
-            await deleteLink(link.id);
-            toast.success("Enlace eliminado.");
+            if (onSmartDelete) { if (!await onSmartDelete(link.id)) return; } else await deleteLink(link.id);
+            if (!onSmartDelete) toast.success("Enlace eliminado.");
             setDeleteOpen(false);
             onChanged?.();
         } catch (error) {
@@ -118,7 +119,13 @@ export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdi
                             ) : (
                                 <button type="button" className="link-row__premium-lock" style={{cursor: "not-allowed"}} disabled><LockKeyhole size={12} /> Editar · Premium</button>
                             )}
-                            <button type="button" className="is-danger" disabled={pending || (onSmartPause && link.status === "paused")} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); if (onSmartPause) onSmartPause(link.id); else setDeleteOpen(true); }}><Trash2 size={14} /> {onSmartPause ? "Pausar enlace" : "Eliminar"}</button>
+                            {onSmartStatus && <button type="button" disabled={pending} onClick={e => {
+                                e.currentTarget.closest("details")?.removeAttribute("open");
+                                onSmartStatus(link.id, link.status === "paused" ? "active" : "paused");
+                            }}>{link.status === "paused" ? "Activar enlace" : "Pausar enlace"}</button>}
+                            <button type="button" className="is-danger" disabled={pending} onClick={e => {
+                                e.currentTarget.closest("details")?.removeAttribute("open"); setDeleteOpen(true);
+                            }}><Trash2 size={14}/> Eliminar</button>
                         </div>
                     </details>
                 </div>
@@ -140,7 +147,7 @@ export default function LinkRow({ link, isPremium = false, onChanged, onSmartEdi
                     </div>
                     <div className="input-field">
                         <label className="input-label" htmlFor={`edit-phone-${link.id}`}>Número de WhatsApp</label>
-                        <input className="input" id={`edit-phone-${link.id}`} type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} required />
+                        <PhoneInput id={`edit-phone-${link.id}`} value={phone} onChange={setPhone}/>
                     </div>
                     <div className="input-field">
                         <label className="input-label" htmlFor={`edit-message-${link.id}`}>Mensaje</label>

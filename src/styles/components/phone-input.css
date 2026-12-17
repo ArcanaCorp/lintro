@@ -1,0 +1,8 @@
+.phone-input-group { display:flex; align-items:stretch; border:var(--border-normal); border-radius:var(--border-radius-md); overflow:hidden; background:var(--color-white); }
+.phone-input-group select, .phone-input-group input { border:0; font:inherit; color:var(--color-dark); padding:var(--space-md); min-width:0; }
+.phone-input-group select { width:38%; background:var(--color-bg); border-right:var(--border-normal); }
+.phone-input-group input { flex:1; background:var(--color-white); }
+.phone-input-group:focus-within { outline:2px solid var(--color-accent); outline-offset:2px; }
+.modal__content { scrollbar-width:none; }
+.modal__content::-webkit-scrollbar { display:none; }
+.smart-metrics-list { display:flex; flex-wrap:wrap; gap:var(--space-sm); padding:var(--space-md); }
